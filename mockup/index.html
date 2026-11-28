@@ -493,7 +493,8 @@ body:not([data-ai="off"]) .ai-off-only { display: none !important; }
             <button type="button" aria-pressed="true" data-mode="macros">Macro tracking</button>
           </div>
           <p class="muted small" style="margin:0">Each person picks one mode. A coach can set it for their clients.</p>
-          <div class="card" style="display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center">
+          <p class="muted small client-only" style="margin:0">Coach Liam sets your meal plan, macros and carb cycling.</p>
+          <div class="card user-only" style="display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center">
             <div><b>Carb cycling</b><div class="muted small" id="carb-note">Off · same macros every day. Goal: bulk, protein 1 g per lb, fat 20% of calories.</div></div>
             <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Carb cycling" id="carb-toggle"></button>
           </div>
@@ -1297,7 +1298,7 @@ body:not([data-ai="off"]) .ai-off-only { display: none !important; }
         <li>Weak points (chest, biceps, calves) are trained first and get double the sets.</li>
         <li>Hit 10 reps on the first working set and the weight goes up 10%, rounded to 5 lb.</li>
         <li>Default rest: 60 s after the warm-up set, 2:00 between working sets.</li>
-        <li>Macros follow the playbook (bulk: 1 g protein per lb, 20% fat), with an optional carb cycling switch on Food.</li>
+        <li>Macros follow the playbook (bulk: 1 g protein per lb, 20% fat). Users without a coach get an optional carb cycling switch on Food; for clients, the coach decides.</li>
         <li>AI changes now show the playbook rules: +10%, −10%, hold, pain swaps and missed-session moves.</li>
       </ul>
     </div>
