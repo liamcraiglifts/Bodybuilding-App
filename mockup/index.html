@@ -488,12 +488,12 @@ body:not([data-ai="off"]) .ai-off-only { display: none !important; }
         <div class="eyebrow">Monday · Training day</div>
         <h1>Food</h1>
         <div class="section" style="margin-top:14px">
-          <div class="seg wide" role="group" aria-label="Nutrition mode" id="food-mode">
+          <div class="seg wide user-only" role="group" aria-label="Nutrition mode" id="food-mode">
             <button type="button" aria-pressed="false" data-mode="plan">Meal plan</button>
             <button type="button" aria-pressed="true" data-mode="macros">Macro tracking</button>
           </div>
-          <p class="muted small" style="margin:0">Each person picks one mode. A coach can set it for their clients.</p>
-          <p class="muted small client-only" style="margin:0">Coach Liam sets your meal plan, macros and carb cycling.</p>
+          <p class="muted small user-only" style="margin:0">Pick one mode. You can switch any time.</p>
+          <p class="muted small client-only" style="margin:0">Coach Liam set your food to <b id="client-mode-name">macro tracking</b>, and sets your macros and carb cycling.</p>
           <div class="card user-only" style="display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center">
             <div><b>Carb cycling</b><div class="muted small" id="carb-note">Off · same macros every day. Goal: bulk, protein 1 g per lb, fat 20% of calories.</div></div>
             <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Carb cycling" id="carb-toggle"></button>
@@ -728,6 +728,13 @@ body:not([data-ai="off"]) .ai-off-only { display: none !important; }
               <div><span class="num">2/5</span><small>hunger</small></div>
             </div>
             <p style="margin:0" class="small">"Pumps are great. Left shoulder a bit cranky on flat bench, swapped to incline."</p>
+          </div>
+        </div>
+        <div class="section">
+          <div class="section-head"><h2>Food mode</h2><span class="muted small">Jordan only sees this one</span></div>
+          <div class="seg wide" role="group" aria-label="Jordan's food mode" id="coach-food-mode">
+            <button type="button" aria-pressed="false" data-mode="plan">Meal plan</button>
+            <button type="button" aria-pressed="true" data-mode="macros">Macro tracking</button>
           </div>
         </div>
         <div class="section">
@@ -1299,6 +1306,7 @@ body:not([data-ai="off"]) .ai-off-only { display: none !important; }
         <li>Hit 10 reps on the first working set and the weight goes up 10%, rounded to 5 lb.</li>
         <li>Default rest: 60 s after the warm-up set, 2:00 between working sets.</li>
         <li>Macros follow the playbook (bulk: 1 g protein per lb, 20% fat). Users without a coach get an optional carb cycling switch on Food; for clients, the coach decides.</li>
+        <li>Coaches pick meal plan or macro tracking for each client on the client's page. The client only sees that one.</li>
         <li>AI changes now show the playbook rules: +10%, −10%, hold, pain swaps and missed-session moves.</li>
       </ul>
     </div>
@@ -1309,7 +1317,7 @@ body:not([data-ai="off"]) .ai-off-only { display: none !important; }
         <li>One app for all three roles, <span>picked at sign-up and switchable later.</span></li>
         <li>A client who leaves their coach becomes a User <span>and keeps their history.</span></li>
         <li>The AI coach has a 7-day free trial, <span>and users approve each AI change.</span></li>
-        <li>Coaches set their client's food mode and macros, <span>and clients send a weekly check-in.</span></li>
+        <li>Clients send a weekly check-in.</li>
         <li>Pounds. Training rules follow Liam's coaching playbook: 4–10 reps at RIR 0–1, no deloads.</li>
       </ul>
     </div>
@@ -1338,6 +1346,7 @@ body:not([data-ai="off"]) .ai-off-only { display: none !important; }
     else if (!athleteViews.includes(name)) name = view = "welcome";
     if (view === "welcome") role = document.body.dataset.role || "client";
     document.body.dataset.role = role;
+    if (view === "food") applyFoodMode();
     all.forEach(v => { document.getElementById("view-" + v).hidden = v !== view; });
     const bare = view === "welcome" || view === "chat" || view === "thread";
     tabsA.hidden = bare || role !== "client"; tabsC.hidden = bare || role !== "coach"; tabsU.hidden = bare || role !== "user";
@@ -1466,12 +1475,23 @@ body:not([data-ai="off"]) .ai-off-only { display: none !important; }
   };
 
   /* ---------- Food ---------- */
-  const modeSeg = document.getElementById("food-mode");
+  const modeSeg = document.getElementById("food-mode"), coachSeg = document.getElementById("coach-food-mode");
+  let userMode = "macros", clientMode = "macros";
+  function applyFoodMode() {
+    const mode = document.body.dataset.role === "client" ? clientMode : userMode;
+    document.getElementById("food-plan").hidden = mode !== "plan";
+    document.getElementById("food-macros").hidden = mode !== "macros";
+    document.getElementById("client-mode-name").textContent = clientMode === "plan" ? "a meal plan" : "macro tracking";
+  }
   modeSeg.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
     modeSeg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
-    document.getElementById("food-plan").hidden = b.dataset.mode !== "plan";
-    document.getElementById("food-macros").hidden = b.dataset.mode !== "macros";
+    userMode = b.dataset.mode; applyFoodMode();
+  });
+  coachSeg.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    coachSeg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    clientMode = b.dataset.mode;
   });
   const meals = [
     ["Meal 1", "7:00 AM", ["Oats 100 g", "Whey isolate 1 scoop", "Blueberries 100 g"], [640, 40, 100, 9], true],
