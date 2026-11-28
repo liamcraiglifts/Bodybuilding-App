@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: overload-mockup
+    runtime: static
+    buildCommand: echo "No build step"
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: no-cache

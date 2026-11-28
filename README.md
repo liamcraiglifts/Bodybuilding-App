@@ -15,3 +15,8 @@ The mockup covers all three user types:
 Training follows the coaching playbook: 4–10 reps at RIR 0–1, weak points trained first with extra sets, +10% load after 10 reps on the first working set, and no deloads.
 
 All people and numbers in the mockup are made-up sample data.
+
+## Hosting
+
+- **GitHub Pages:** https://liamcraiglifts.github.io/Bodybuilding-App/
+- **Render:** `render.yaml` sets this repo up as a Render static site. In Render, choose **New → Blueprint**, pick this repo, and click **Apply**. Every push to `main` redeploys.
