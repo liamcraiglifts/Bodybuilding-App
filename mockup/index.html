@@ -1,0 +1,1698 @@
+<title>Overload App Mockup</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a phone frame on a quiet stage, with a notes column beside it (stacks below on phones). Navy brand fills hero cards in both themes; condensed gym-signage type for numbers; amber only for PRs, red only for coach alerts. */
+:root {
+  --stage: #E5E9F1;
+  --screen: #F3F5FA;
+  --card: #FFFFFF;
+  --ink: #0F1A33;
+  --muted: #56617A;
+  --line: #D8DEEA;
+  --brand: #1B2B5E;
+  --on-brand: #FFFFFF;
+  --accent: #1B2B5E;
+  --accent-soft: #E0E6F4;
+  --on-accent: #FFFFFF;
+  --pr: #B26A00;
+  --pr-soft: #FAEED8;
+  --good: #15805A;
+  --good-soft: #DCF1E7;
+  --warn: #BE3A28;
+  --warn-soft: #FAE3DE;
+  --carb: #3E7BD6;
+  --fat: #C78A1A;
+  --frame: #0D1530;
+  --font-display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --stage: #050A18; --screen: #0A1330; --card: #111C3E; --ink: #E8EDF8; --muted: #97A2BD; --line: #23305A;
+    --brand: #22377E; --on-brand: #FFFFFF; --accent: #93AAF2; --accent-soft: #1B2A5C; --on-accent: #0A1330;
+    --pr: #FFB547; --pr-soft: #3A2A10; --good: #4BCB91; --good-soft: #102F25; --warn: #FF8A73; --warn-soft: #3A1A18;
+    --carb: #6FA3F5; --fat: #E5B24A; --frame: #000000; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --stage: #050A18; --screen: #0A1330; --card: #111C3E; --ink: #E8EDF8; --muted: #97A2BD; --line: #23305A;
+  --brand: #22377E; --on-brand: #FFFFFF; --accent: #93AAF2; --accent-soft: #1B2A5C; --on-accent: #0A1330;
+  --pr: #FFB547; --pr-soft: #3A2A10; --good: #4BCB91; --good-soft: #102F25; --warn: #FF8A73; --warn-soft: #3A1A18;
+  --carb: #6FA3F5; --fat: #E5B24A; --frame: #000000; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  background: var(--stage); color: var(--ink); font-family: var(--font-body); font-size: 14px; line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 40px;
+}
+.stage { display: flex; gap: 40px; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+.num { font-family: var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Phone ---------- */
+.phone { width: 390px; max-width: 100%; height: 820px; border-radius: 48px; background: var(--frame); padding: 12px; box-shadow: 0 30px 60px -30px rgba(10, 18, 48, 0.5); flex: none; }
+.screen { position: relative; height: 100%; border-radius: 38px; overflow: hidden; background: var(--screen); display: flex; flex-direction: column; }
+.statusbar { display: flex; justify-content: space-between; padding: 14px 28px 4px; font-size: 13px; font-weight: 600; flex: none; }
+.view { flex: 1; overflow-y: auto; padding: 8px 18px 108px; scrollbar-width: none; }
+.view::-webkit-scrollbar { display: none; }
+
+.eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1; margin: 4px 0 0; letter-spacing: 0.005em; text-wrap: balance; }
+h2 { font-family: var(--font-display); font-weight: 600; font-size: 20px; margin: 0; letter-spacing: 0.01em; }
+h3 { margin: 0; font-size: 15px; }
+.section { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }
+.section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.link { color: var(--accent); font-weight: 600; font-size: 13px; background: none; border: 0; padding: 0; }
+.card { background: var(--card); border-radius: 18px; padding: 16px; border: 1px solid var(--line); }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+.chip { font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+.chip.pr { background: var(--pr-soft); color: var(--pr); }
+.chip.good { background: var(--good-soft); color: var(--good); }
+.chip.warn { background: var(--warn-soft); color: var(--warn); }
+.guess { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.04em; padding: 1px 5px; border-radius: 5px; background: var(--pr-soft); color: var(--pr); vertical-align: middle; margin-left: 4px; font-family: var(--font-body); }
+.btn { border: 0; border-radius: 14px; padding: 13px; font-weight: 700; font-size: 15px; background: var(--accent); color: var(--on-accent); width: 100%; }
+.btn.ghost { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
+.btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.seg { display: inline-flex; background: var(--line); border-radius: 10px; padding: 2px; }
+.seg button { border: 0; background: none; padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--card); color: var(--ink); }
+.seg.wide { display: flex; }
+.seg.wide button { flex: 1; padding: 8px; font-size: 13px; }
+.row { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 10px 0; border-bottom: 1px solid var(--line); align-items: center; }
+.row:last-child { border-bottom: 0; }
+.row .num { font-size: 18px; font-weight: 600; text-align: right; }
+.row small { color: var(--muted); font-size: 12px; }
+.list { padding-block: 4px; }
+.demo-btn { background: none; border: 0; padding: 0; text-align: left; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+.demo-btn svg { width: 16px; height: 16px; color: var(--accent); flex: none; }
+
+/* Tab bar */
+.tabbar { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 8px 6px 22px; background: color-mix(in srgb, var(--screen) 88%, transparent); backdrop-filter: blur(12px); border-top: 1px solid var(--line); z-index: 2; }
+.tab { background: none; border: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; font-size: 11px; font-weight: 600; color: var(--muted); border-radius: 12px; }
+.tab svg { width: 24px; height: 24px; }
+.tab[aria-current="page"] { color: var(--accent); }
+
+/* ---------- Today ---------- */
+.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.avatar { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--brand); color: var(--on-brand); font-weight: 700; font-size: 14px; flex: none; }
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 16px; }
+.day { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0; border-radius: 14px; font-size: 11px; color: var(--muted); }
+.day b { font-family: var(--font-display); font-size: 18px; color: var(--ink); font-weight: 600; }
+.day i { font-style: normal; font-size: 10px; font-weight: 600; }
+.day.today { background: var(--brand); color: var(--on-brand); }
+.day.today b { color: var(--on-brand); }
+.day.off i { opacity: 0.6; }
+.hero { background: var(--brand); color: var(--on-brand); border: 0; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.hero .eyebrow { color: inherit; opacity: 0.75; }
+.hero h2 { font-size: 28px; line-height: 1.05; }
+.hero-meta { display: flex; gap: 16px; font-size: 12px; opacity: 0.9; }
+.hero-meta span { display: flex; flex-direction: column; }
+.hero-meta .num { font-size: 22px; font-weight: 600; line-height: 1.1; }
+.btn-on-brand { background: var(--on-brand); color: var(--brand); border: 0; border-radius: 14px; padding: 14px; font-weight: 700; font-size: 15px; }
+.coach-note { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; }
+.coach-note p { margin: 2px 0 0; }
+.ex-row { display: grid; grid-template-columns: 24px 1fr auto; gap: 10px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.ex-row:last-child { border-bottom: 0; }
+.ex-row .idx { font-family: var(--font-display); font-weight: 600; font-size: 16px; color: var(--muted); }
+.ex-row .sub { font-size: 12px; color: var(--muted); }
+.ex-row .target { font-family: var(--font-display); font-size: 17px; font-weight: 600; text-align: right; }
+.mini-macros { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
+.mini-macros .num { display: block; font-size: 20px; font-weight: 600; }
+.mini-macros small { font-size: 11px; color: var(--muted); }
+
+/* ---------- Log ---------- */
+.clock { text-align: right; }
+.clock .num { font-size: 28px; font-weight: 600; line-height: 1; }
+.rest { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 12px 14px; border-radius: 16px; background: var(--good-soft); color: var(--good); font-weight: 600; }
+.rest .num { font-size: 26px; line-height: 1; flex: 1; }
+.rest button { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; font-size: 12px; font-weight: 600; color: var(--ink); }
+.exercise { padding: 14px 14px 10px; }
+.exercise-head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.exercise-head .demo-btn { font-size: 16px; }
+.exercise-head .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.sets { width: 100%; border-collapse: collapse; margin-top: 10px; }
+.sets th { font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); text-align: center; padding: 4px 2px; }
+.sets th:first-child, .sets td:first-child { text-align: left; width: 28px; }
+.sets td { padding: 4px 2px; text-align: center; }
+.sets td.prev { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sets input { width: 100%; max-width: 64px; text-align: center; border: 1px solid var(--line); border-radius: 10px; background: var(--screen); color: var(--ink); padding: 7px 2px; font-family: var(--font-display); font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sets tr.done input { background: var(--good-soft); border-color: transparent; }
+.sets .setno { font-family: var(--font-display); font-weight: 600; font-size: 16px; }
+.sets .setno.warm { color: var(--pr); font-size: 13px; }
+.check { width: 34px; height: 34px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--card); display: grid; place-items: center; padding: 0; }
+.check svg { width: 18px; height: 18px; opacity: 0.25; }
+tr.done .check { background: var(--good); border-color: var(--good); color: var(--card); }
+tr.done .check svg { opacity: 1; }
+.add-set { width: 100%; margin-top: 6px; border: 1px dashed var(--line); background: none; border-radius: 12px; padding: 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.collapsed { display: flex; justify-content: space-between; align-items: center; padding: 14px; gap: 10px; }
+.dots { display: flex; gap: 4px; }
+.dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+
+/* ---------- Food ---------- */
+.ring-wrap { display: grid; grid-template-columns: 128px 1fr; gap: 16px; align-items: center; }
+.ring { position: relative; width: 128px; height: 128px; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring .center { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.ring .center .num { font-size: 30px; font-weight: 700; line-height: 1; }
+.macro { display: flex; flex-direction: column; gap: 4px; }
+.macro-top { display: flex; justify-content: space-between; font-size: 12px; }
+.macro-top b { font-family: var(--font-display); font-size: 16px; font-variant-numeric: tabular-nums; }
+.bar { position: relative; height: 8px; border-radius: 6px; background: var(--line); overflow: hidden; }
+.bar > span { position: absolute; inset: 0 auto 0 0; border-radius: 6px; background: var(--accent); }
+.bar .mev { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--ink); opacity: 0.35; }
+.food-row { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.food-row:last-child { border-bottom: 0; }
+.food-row small { color: var(--muted); font-size: 12px; }
+.food-row .num { font-size: 17px; font-weight: 600; text-align: right; }
+.meal { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; }
+.meal .check { margin-top: 2px; }
+.meal.done .check { background: var(--good); border-color: var(--good); color: var(--card); }
+.meal.done .check svg { opacity: 1; }
+.meal ul { margin: 6px 0 0; padding-left: 16px; color: var(--muted); font-size: 13px; }
+.meal .macros-line { font-size: 12px; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.meal-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.meal-head .num { font-size: 15px; color: var(--muted); }
+.vol-row { display: grid; grid-template-columns: 92px 1fr 44px; gap: 10px; align-items: center; font-size: 13px; }
+.vol-row .num { text-align: right; font-size: 15px; font-weight: 600; }
+
+/* ---------- Progress ---------- */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px; }
+.stat .num { display: block; font-size: 26px; font-weight: 600; line-height: 1.05; }
+.stat small { font-size: 11px; color: var(--muted); }
+.stat.alert .num { color: var(--warn); }
+.delta { color: var(--good); font-weight: 600; }
+.chart svg { display: block; width: 100%; height: auto; }
+.chart-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.chart-top .num { font-size: 30px; font-weight: 600; line-height: 1; }
+
+/* ---------- Programs ---------- */
+.meso { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin-top: 10px; }
+.meso span { height: 28px; border-radius: 6px; background: var(--line); display: grid; place-items: center; font-family: var(--font-display); font-weight: 600; font-size: 13px; color: var(--muted); }
+.meso span.done { background: var(--accent-soft); color: var(--accent); }
+.meso span.now { background: var(--brand); color: var(--on-brand); }
+.meso span.deload { background: none; border: 1.5px dashed var(--line); }
+.split-row { display: grid; grid-template-columns: 40px 1fr auto; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); align-items: center; }
+.split-row:last-child { border-bottom: 0; }
+.split-row .d { font-family: var(--font-display); font-weight: 600; font-size: 15px; color: var(--muted); }
+.split-row.today .d, .split-row.today .w { color: var(--accent); }
+.split-row .w { font-weight: 600; }
+.split-row small { color: var(--muted); font-size: 12px; }
+.lib { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.lib .card { padding: 14px; display: flex; flex-direction: column; gap: 6px; text-align: left; }
+.lib h3 { font-family: var(--font-display); font-size: 19px; font-weight: 600; line-height: 1.05; }
+.lib small { color: var(--muted); font-size: 12px; }
+.tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+.tags span { font-size: 10px; font-weight: 600; padding: 3px 6px; border-radius: 6px; background: var(--screen); color: var(--muted); border: 1px solid var(--line); }
+.lib .build { border-style: dashed; background: none; justify-content: center; align-items: center; text-align: center; color: var(--accent); grid-column: span 2; }
+
+/* ---------- Coach ---------- */
+.coach-band { background: var(--brand); color: var(--on-brand); border-radius: 18px; padding: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+.coach-band div { display: flex; flex-direction: column; }
+.coach-band .num { font-size: 30px; font-weight: 700; line-height: 1; }
+.coach-band small { font-size: 11px; opacity: 0.8; }
+.client { display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--line); width: 100%; background: none; border-left: 0; border-right: 0; border-top: 0; text-align: left; }
+.client:last-child { border-bottom: 0; }
+.client .avatar { background: var(--accent-soft); color: var(--accent); }
+.client small { display: block; color: var(--muted); font-size: 12px; }
+.client .right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.adh { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 10px; }
+.adh span { height: 30px; border-radius: 7px; display: grid; place-items: center; font-size: 10px; font-weight: 700; }
+.adh .y { background: var(--good-soft); color: var(--good); }
+.adh .n { background: var(--warn-soft); color: var(--warn); }
+.adh .r { background: var(--line); color: var(--muted); }
+.adh .f { border: 1.5px dashed var(--line); color: var(--muted); }
+.photo-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.photo { aspect-ratio: 3 / 4; max-width: 100%; border-radius: 10px; background: linear-gradient(160deg, var(--accent-soft), var(--line)); display: grid; place-items: end start; padding: 6px; font-size: 10px; font-weight: 700; color: var(--muted); }
+.checkin-q { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; margin-top: 10px; }
+.checkin-q .num { display: block; font-size: 22px; font-weight: 600; }
+.checkin-q small { font-size: 11px; color: var(--muted); }
+.back { background: none; border: 0; padding: 0; color: var(--accent); font-weight: 600; font-size: 13px; display: inline-flex; align-items: center; gap: 4px; }
+
+/* ---------- Messaging ---------- */
+.top-actions { display: flex; gap: 8px; flex: none; }
+button.avatar { border: 0; padding: 0; }
+.icon-btn { position: relative; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--ink); display: grid; place-items: center; padding: 0; flex: none; }
+.icon-btn svg { width: 20px; height: 20px; }
+.badge { position: absolute; top: -3px; right: -3px; min-width: 18px; height: 18px; border-radius: 9px; background: var(--warn); color: var(--card); font-size: 10px; font-weight: 700; display: grid; place-items: center; padding: 0 4px; }
+.view.chatview { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+.chat-head { display: flex; align-items: center; gap: 10px; padding: 6px 18px 12px; border-bottom: 1px solid var(--line); }
+.chat-head small { display: block; color: var(--muted); font-size: 12px; }
+.chat-head .back { font-size: 26px; line-height: 1; padding-right: 4px; }
+.msgs { flex: 1; overflow-y: auto; padding: 14px 18px; display: flex; flex-direction: column; gap: 6px; scrollbar-width: none; }
+.stamp { align-self: center; font-size: 11px; font-weight: 600; color: var(--muted); margin: 8px 0 2px; }
+.bubble { max-width: 80%; padding: 9px 12px; border-radius: 18px; line-height: 1.35; overflow-wrap: anywhere; }
+.bubble.them { align-self: flex-start; background: var(--card); border: 1px solid var(--line); border-bottom-left-radius: 6px; }
+.bubble.me { align-self: flex-end; background: var(--brand); color: var(--on-brand); border-bottom-right-radius: 6px; }
+.attach { display: flex; gap: 10px; align-items: center; }
+.attach .thumb { width: 52px; height: 40px; border-radius: 8px; background: color-mix(in srgb, currentColor 16%, transparent); display: grid; place-items: center; font-size: 14px; flex: none; }
+.attach small { opacity: 0.75; font-size: 12px; }
+.composer { display: flex; gap: 8px; align-items: center; padding: 10px 14px 26px; border-top: 1px solid var(--line); background: var(--screen); }
+.composer input { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 20px; padding: 10px 14px; background: var(--card); color: var(--ink); font: inherit; }
+.composer .send { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; flex: none; padding: 0; }
+.count { min-width: 20px; height: 20px; border-radius: 10px; background: var(--accent); color: var(--on-accent); font-size: 11px; font-weight: 700; display: grid; place-items: center; padding: 0 6px; }
+.client .right small { text-align: right; }
+
+/* ---------- Payments ---------- */
+.price { font-family: var(--font-display); font-size: 40px; font-weight: 700; line-height: 1; }
+.price small { font-family: var(--font-body); font-size: 14px; font-weight: 500; opacity: 0.8; }
+.includes { display: flex; flex-wrap: wrap; gap: 6px; }
+.includes span { font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 999px; background: color-mix(in srgb, var(--on-brand) 16%, transparent); }
+.coach-band .money { font-size: 26px; }
+
+/* ---------- Roles ---------- */
+body[data-role="user"] .client-only { display: none !important; }
+body:not([data-role="user"]) .user-only { display: none !important; }
+.welcome-hero { background: var(--brand); color: var(--on-brand); margin: -8px -18px 0; padding: 36px 22px 28px; }
+.welcome-hero h1 { font-size: 52px; }
+.welcome-hero p { margin: 8px 0 0; opacity: 0.8; }
+.role-card { display: grid; grid-template-columns: 44px 1fr auto; gap: 14px; align-items: center; width: 100%; text-align: left; padding: 16px; }
+.role-card .ico { width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; }
+.role-card .ico svg { width: 22px; height: 22px; }
+.role-card small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+.role-card .chev { color: var(--muted); font-size: 22px; }
+.ai-mark { width: 40px; height: 40px; border-radius: 12px; background: var(--brand); color: var(--on-brand); display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; font-size: 15px; flex: none; }
+.change { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; padding: 10px 0; border-bottom: 1px solid var(--line); align-items: start; }
+.change:last-child { border-bottom: 0; }
+.change .chip { grid-row: span 2; }
+.change small { color: var(--muted); font-size: 12px; grid-column: 2; }
+.suggest { display: flex; gap: 6px; flex-wrap: wrap; }
+.suggest button { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 600; }
+.ai-chat { display: flex; flex-direction: column; gap: 6px; }
+.ai-chat:empty { display: none; }
+.inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; font-size: 13px; }
+.inputs span { color: var(--muted); }
+.day-card h3 { font-family: var(--font-display); font-size: 19px; font-weight: 600; }
+.b-ex { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.b-ex:last-of-type { border-bottom: 0; }
+.stepper { display: inline-flex; align-items: center; gap: 2px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.stepper button { border: 0; background: var(--screen); width: 28px; height: 30px; font-weight: 700; color: var(--muted); padding: 0; }
+.stepper output { min-width: 58px; text-align: center; font-family: var(--font-display); font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.dashed { width: 100%; border: 1px dashed var(--line); background: none; border-radius: 12px; padding: 10px; font-size: 13px; font-weight: 600; color: var(--accent); }
+.plan-opt { display: flex; flex-direction: column; gap: 10px; }
+.plan-opt ul { margin: 0; padding-left: 18px; font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
+.plan-opt.current { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* ---------- Check-in & calls ---------- */
+.q { display: flex; flex-direction: column; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.q:last-child { border-bottom: 0; padding-bottom: 0; }
+.q:first-child { padding-top: 0; }
+.q label, .q .lbl { font-weight: 600; }
+.pick { display: flex; gap: 6px; flex-wrap: wrap; }
+.pick button { border: 1px solid var(--line); background: var(--screen); border-radius: 10px; padding: 7px 12px; font-weight: 600; font-size: 13px; }
+.pick button[aria-pressed="true"] { background: var(--brand); color: var(--on-brand); border-color: var(--brand); }
+.field-in { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--screen); color: var(--ink); font: inherit; }
+textarea.field-in { min-height: 70px; resize: vertical; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.call-when { font-family: var(--font-display); font-size: 22px; font-weight: 600; line-height: 1.1; }
+
+/* ---------- Coach AI ---------- */
+body[data-ai="off"] .ai-on-only { display: none !important; }
+body:not([data-ai="off"]) .ai-off-only { display: none !important; }
+.switch { position: relative; width: 50px; height: 30px; border-radius: 15px; border: 0; background: var(--line); padding: 0; flex: none; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: var(--card); box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .15s; }
+.switch[aria-checked="true"] { background: var(--good); }
+.switch[aria-checked="true"]::after { transform: translateX(20px); }
+.toggle-row { display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; align-items: center; }
+.sugg { display: grid; grid-template-columns: 1fr; gap: 4px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.sugg:last-child { border-bottom: 0; }
+.sugg small { color: var(--muted); font-size: 12px; }
+.sugg .acts { display: flex; gap: 14px; margin-top: 2px; }
+
+/* ---------- Custom check-ins & posing ---------- */
+.fq { display: grid; grid-template-columns: 18px 1fr auto; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.fq:last-child { border-bottom: 0; }
+.fq .grip { color: var(--muted); font-size: 14px; letter-spacing: -2px; cursor: grab; }
+.fq small { display: block; color: var(--muted); font-size: 12px; }
+.fq input { border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; background: var(--screen); color: var(--ink); font: inherit; font-weight: 600; width: 100%; }
+.type { font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 3px 7px; border-radius: 6px; background: var(--screen); border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.pose-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.pose { position: relative; aspect-ratio: 3 / 4; max-width: 100%; border-radius: 10px; border: 1.5px dashed var(--line); background: var(--screen); display: flex; flex-direction: column; justify-content: flex-end; padding: 6px; font-size: 10px; font-weight: 700; color: var(--muted); text-align: left; line-height: 1.2; }
+.pose .plus { position: absolute; inset: 0; display: grid; place-items: center; font-size: 22px; font-weight: 400; color: var(--accent); }
+.pose.filled { border: 0; background: linear-gradient(160deg, var(--accent-soft), var(--line)); color: var(--ink); }
+.pose.filled .plus { display: none; }
+.pose.filled::after { content: "✓"; position: absolute; top: 6px; right: 6px; width: 18px; height: 18px; border-radius: 50%; background: var(--good); color: var(--card); display: grid; place-items: center; font-size: 11px; }
+.pose .pin { position: absolute; top: 34%; left: 52%; width: 22px; height: 22px; border-radius: 50%; background: var(--pr); color: var(--card); display: grid; place-items: center; font-size: 11px; font-weight: 700; box-shadow: 0 0 0 3px color-mix(in srgb, var(--pr) 30%, transparent); }
+.pose.review { border: 0; background: linear-gradient(160deg, var(--accent-soft), var(--line)); color: var(--ink); }
+.pose.review::after { display: none; }
+.note-line { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; font-size: 13px; }
+.note-line b.pinno { width: 22px; height: 22px; border-radius: 50%; background: var(--pr); color: var(--card); display: grid; place-items: center; font-size: 11px; }
+
+/* ---------- Demo sheet ---------- */
+.scrim { position: absolute; inset: 0; background: rgba(5, 10, 24, 0.45); z-index: 5; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; background: var(--card); border-radius: 26px 26px 0 0; padding: 10px 18px 28px; max-height: 88%; overflow-y: auto; }
+.grabber { width: 40px; height: 5px; border-radius: 3px; background: var(--line); margin: 0 auto 12px; }
+.video { position: relative; aspect-ratio: 16 / 10; max-width: 100%; border-radius: 16px; background: var(--brand); color: var(--on-brand); overflow: hidden; }
+.video svg.fig { position: absolute; inset: 0; width: 100%; height: 100%; }
+.video .play { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 8px; align-items: center; font-size: 12px; font-weight: 600; }
+.video .play i { width: 30px; height: 30px; border-radius: 50%; background: var(--on-brand); display: grid; place-items: center; }
+.video .play i::before { content: ""; border-left: 9px solid var(--brand); border-top: 6px solid transparent; border-bottom: 6px solid transparent; margin-left: 2px; }
+.video .tag { position: absolute; right: 10px; top: 10px; font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 6px; background: rgba(255, 255, 255, 0.16); }
+.arm { transform-origin: 160px 112px; }
+@media (prefers-reduced-motion: no-preference) {
+  .arm { animation: press 2.4s ease-in-out infinite; }
+  .tab, .check, .day, .seg button { transition: background-color 0.15s, color 0.15s; }
+}
+@keyframes press { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-26px); } }
+.cues { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.muscles { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* ---------- Notes column ---------- */
+.notes { max-width: 380px; min-width: 0; flex: 1 1 300px; display: flex; flex-direction: column; gap: 18px; padding-top: 12px; }
+.notes h1 { font-size: 44px; }
+.notes p { margin: 0; color: var(--muted); max-width: 60ch; }
+.notes h2 { font-size: 18px; }
+.notes ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+.notes li span { color: var(--muted); }
+.jump { display: flex; gap: 6px; flex-wrap: wrap; }
+.jump button { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600; }
+.jump button[aria-current="page"] { background: var(--brand); color: var(--on-brand); border-color: var(--brand); }
+.new { font-size: 10px; font-weight: 700; color: var(--good); margin-left: 4px; }
+
+@media (max-width: 760px) {
+  body { padding-block: 12px 32px; }
+  .phone { width: 100%; height: min(820px, calc(100svh - 24px)); min-height: 620px; border-radius: 40px; padding: 8px; }
+  .screen { border-radius: 32px; }
+  .notes { max-width: none; }
+}
+</style>
+
+<div class="stage">
+  <div class="phone" aria-label="App preview">
+    <div class="screen">
+      <div class="statusbar"><span class="num" style="font-size:15px">7:41</span><span aria-hidden="true">●●● ▮</span></div>
+
+      <!-- ===================== TODAY ===================== -->
+      <section class="view" id="view-today" aria-label="Today">
+        <div class="top">
+          <div><div class="eyebrow">Monday, Nov 23 · Week 3</div><h1>Morning, <span class="client-only">Jordan</span><span class="user-only">Alex</span></h1></div>
+          <div class="top-actions">
+            <button class="icon-btn client-only" data-go="chat" type="button" aria-label="Messages, 1 unread"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="badge">1</span></button>
+            <button class="avatar" data-go="account" type="button" aria-label="Account and membership"><span class="client-only">JM</span><span class="user-only">AK</span></button>
+          </div>
+        </div>
+
+        <div class="week" aria-label="This week">
+          <div class="day today"><span>Mon</span><b>23</b><i>Push</i></div>
+          <div class="day"><span>Tue</span><b>24</b><i>Pull</i></div>
+          <div class="day"><span>Wed</span><b>25</b><i>Legs</i></div>
+          <div class="day"><span>Thu</span><b>26</b><i>Push</i></div>
+          <div class="day"><span>Fri</span><b>27</b><i>Pull</i></div>
+          <div class="day"><span>Sat</span><b>28</b><i>Legs</i></div>
+          <div class="day off"><span>Sun</span><b>29</b><i>Rest</i></div>
+        </div>
+
+        <div class="section user-only">
+          <div class="card coach-note">
+            <div class="ai-mark" aria-hidden="true">AI</div>
+            <div><div class="section-head"><b>Overload AI</b><span class="muted small">Updated 5:00 AM</span></div>
+              <p>Incline chest press goes up 10% to 200 lb today. You hit 10 reps on your first working set last session.</p>
+              <button class="link" data-go="programs" type="button" style="margin-top:6px">See this week's changes</button></div>
+          </div>
+        </div>
+
+        <div class="section client-only">
+          <div class="card coach-note">
+            <div class="avatar" aria-hidden="true">LC</div>
+            <div><div class="section-head"><b>Coach Liam</b><span class="muted small">7:20 AM</span></div>
+              <p>Yes, keep the incline press. Form looks solid. Slow the negative a touch.</p>
+              <button class="link" data-go="chat" type="button" style="margin-top:6px">Reply</button></div>
+          </div>
+        </div>
+
+        <div class="section client-only">
+          <div class="card" style="display:flex;flex-direction:column;gap:10px">
+            <div class="section-head"><b>Call with Coach Liam</b><span class="chip">Thursday</span></div>
+            <div><div class="call-when">Thu, Nov 26 · 6:00 PM</div><div class="muted small">30 min · Monthly progress review · Zoom link</div></div>
+            <div class="btn-row"><button class="btn" type="button">Join call</button><button class="btn ghost" type="button">Add to calendar</button></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="card hero">
+            <div class="eyebrow">Today's session</div>
+            <h2>Push<br>Chest, shoulders, triceps</h2>
+            <div class="hero-meta">
+              <span><b class="num">4</b>exercises</span>
+              <span><b class="num">8</b>working sets</span>
+              <span><b class="num">~40</b>minutes</span>
+            </div>
+            <button class="btn-on-brand" data-go="log" type="button">Start workout</button>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head"><h2>The plan</h2><span class="muted small">Tap an exercise for a demo</span></div>
+          <div class="card list" id="plan-list"></div>
+        </div>
+
+        <div class="section">
+          <div class="section-head"><h2>Food today</h2><button class="link" data-go="food" type="button">Open</button></div>
+          <div class="card mini-macros">
+            <div><span class="num">1,840</span><small>of 2,950 kcal</small></div>
+            <div><span class="num">142</span><small>of 188 g P</small></div>
+            <div><span class="num">198</span><small>of 402 g C</small></div>
+            <div><span class="num">52</span><small>of 66 g F</small></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== LOG ===================== -->
+      <section class="view" id="view-log" aria-label="Log workout" hidden>
+        <div class="top">
+          <div><div class="eyebrow">Logging</div><h1>Push</h1></div>
+          <div class="clock"><div class="eyebrow">Elapsed</div><div class="num" id="elapsed">24:18</div></div>
+        </div>
+        <div class="rest" id="rest" role="status">
+          <span style="font-size:12px;line-height:1.1">Rest<br>timer</span>
+          <span class="num" id="rest-time">1:47</span>
+          <button id="rest-add" type="button">+30s</button>
+          <button id="rest-skip" type="button">Skip</button>
+        </div>
+        <div class="section" id="log-exercises"></div>
+        <div class="section">
+          <button class="btn" type="button" id="finish">Finish workout</button>
+          <p class="muted" id="finish-note" style="margin:0;font-size:12px;text-align:center">Tick a set to log it. Rest is 60 s after a warm-up set and 2:00 after a working set. Every working set is 4–10 reps at RIR 0–1. Tap an exercise name for its demo.</p>
+        </div>
+      </section>
+
+      <!-- ===================== FOOD ===================== -->
+      <section class="view" id="view-food" aria-label="Food" hidden>
+        <div class="eyebrow">Monday · Training day</div>
+        <h1>Food</h1>
+        <div class="section" style="margin-top:14px">
+          <div class="seg wide" role="group" aria-label="Nutrition mode" id="food-mode">
+            <button type="button" aria-pressed="false" data-mode="plan">Meal plan</button>
+            <button type="button" aria-pressed="true" data-mode="macros">Macro tracking</button>
+          </div>
+          <p class="muted small" style="margin:0">Each person picks one mode. A coach can set it for their clients.</p>
+          <div class="card" style="display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center">
+            <div><b>Carb cycling</b><div class="muted small" id="carb-note">Off · same macros every day. Goal: bulk, protein 1 g per lb, fat 20% of calories.</div></div>
+            <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Carb cycling" id="carb-toggle"></button>
+          </div>
+        </div>
+
+        <!-- Macro tracking -->
+        <div id="food-macros">
+          <div class="section">
+            <div class="card ring-wrap">
+              <div class="ring">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="12"/>
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="195.9 314.2"/>
+                </svg>
+                <div class="center"><span class="num">1,110</span><span class="muted small">kcal left</span></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+                <div class="macro"><div class="macro-top"><span>Protein</span><b>142 / 188 g</b></div><div class="bar"><span style="width:75.5%"></span></div></div>
+                <div class="macro"><div class="macro-top"><span>Carbs</span><b>198 / 402 g</b></div><div class="bar"><span style="width:49.3%;background:var(--carb)"></span></div></div>
+                <div class="macro"><div class="macro-top"><span>Fat</span><b>52 / 66 g</b></div><div class="bar"><span style="width:78.8%;background:var(--fat)"></span></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="section">
+            <div class="section-head"><h2>Logged today</h2><button class="link" type="button">+ Add food</button></div>
+            <div class="card list">
+              <div class="food-row"><b>Breakfast · 7:05 AM</b><span class="num">640</span><small>Oats 100 g, whey 1 scoop, banana</small><small>kcal</small></div>
+              <div class="food-row"><b>Lunch · 11:40 AM</b><span class="num">710</span><small>Chicken breast 200 g, jasmine rice 250 g, broccoli</small><small>kcal</small></div>
+              <div class="food-row"><b>Snack · 2:15 PM</b><span class="num">490</span><small>Greek yogurt 250 g, granola 60 g, honey</small><small>kcal</small></div>
+            </div>
+            <div class="btn-row">
+              <button class="btn ghost" type="button">Scan barcode</button>
+              <button class="btn ghost" type="button">Search foods</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Meal plan -->
+        <div id="food-plan" hidden>
+          <div class="section">
+            <div class="card coach-note">
+              <div class="avatar" aria-hidden="true">LC</div>
+              <div><b>Lean bulk · training day</b><p class="muted small"><span class="client-only">Set by Coach Liam</span><span class="user-only">Built by Overload AI from your goal and weigh-ins</span> · 2,950 kcal · 188 P / 402 C / 66 F</p></div>
+            </div>
+          </div>
+          <div class="section">
+            <div class="section-head"><h2>Today's meals</h2><span class="muted small" id="meal-count">2 of 5 eaten</span></div>
+            <div style="display:flex;flex-direction:column;gap:8px" id="meals"></div>
+            <p class="muted small" style="margin:0">Swapping keeps the meal's macros about the same. <span class="guess">GUESS</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== PROGRESS ===================== -->
+      <section class="view" id="view-progress" aria-label="Progress" hidden>
+        <div class="eyebrow">Lean bulk since Sep 1</div>
+        <h1>Progress</h1>
+        <div class="stats">
+          <div class="stat"><small>Bodyweight</small><span class="num">188.1</span><small class="delta">+5.7 lb</small></div>
+          <div class="stat"><small>Workouts</small><span class="num">17</span><small>this month</small></div>
+          <div class="stat"><small>PRs</small><span class="num">9</span><small>last 30 days</small></div>
+        </div>
+        <div class="section">
+          <div class="card chart">
+            <div class="chart-top">
+              <div><div class="eyebrow">Bodyweight · 7-day avg</div><div class="num">188.1 <small class="muted" style="font-family:var(--font-body);font-size:13px">lb</small></div></div>
+              <div class="seg" role="group" aria-label="Range"><button aria-pressed="false" type="button">1M</button><button aria-pressed="true" type="button">3M</button><button aria-pressed="false" type="button">1Y</button></div>
+            </div>
+            <div id="bw-chart"></div>
+          </div>
+        </div>
+        <div class="section">
+          <div class="card chart">
+            <div class="chart-top">
+              <div><div class="eyebrow">Estimated 1-rep max</div><div class="num" id="e1rm-val">262 <small class="muted" style="font-family:var(--font-body);font-size:13px">lb</small></div></div>
+              <div class="seg" role="group" aria-label="Lift" id="lift-seg"><button aria-pressed="true" type="button" data-lift="bench">Bench</button><button aria-pressed="false" type="button" data-lift="squat">Squat</button><button aria-pressed="false" type="button" data-lift="rdl">RDL</button></div>
+            </div>
+            <div id="e1rm-chart"></div>
+          </div>
+        </div>
+        <div class="section">
+          <div class="section-head"><h2>Sets by muscle · last week</h2><span class="muted small">Weak: chest, biceps, calves</span></div>
+          <div class="card" style="display:flex;flex-direction:column;gap:12px" id="volume"></div>
+          <p class="muted small" style="margin:0">Working sets done last week against the plan. Weak points get double the sets of strong points.</p>
+        </div>
+        <div class="section">
+          <div class="section-head"><h2>Recent PRs</h2><button class="link" type="button">All</button></div>
+          <div class="card list">
+            <div class="row"><b>Incline chest press machine</b><span class="num">180 × 10</span><small>Rep PR · earned +10% · Thu</small><span class="chip pr">PR</span></div>
+            <div class="row"><b>Seated row</b><span class="num">160 × 9</span><small>Rep PR · Fri</small><span class="chip pr">PR</span></div>
+            <div class="row"><b>Hack squat</b><span class="num">320 × 8</span><small>Weight PR at 8 reps · Sun</small><span class="chip pr">PR</span></div>
+          </div>
+        </div>
+        <div class="section">
+          <div class="section-head user-only"><h2>Weekly AI check-in</h2><span class="chip">Due Sun</span></div>
+          <div class="card user-only" style="display:flex;flex-direction:column;gap:10px">
+            <p class="muted small" style="margin:0">Two minutes on sleep, energy, hunger and how training felt. Overload AI uses it with your logs to adjust next week.</p>
+            <button class="btn" data-go="u-checkin" type="button">Start check-in</button>
+          </div>
+          <div class="section-head client-only"><h2>Weekly check-in</h2><span class="chip">Due Sun</span></div>
+          <div class="card client-only" style="display:flex;flex-direction:column;gap:10px">
+            <p class="muted small" style="margin:0">Photos, weight, sleep, energy and notes go to your coach.</p>
+            <button class="btn" data-go="checkin" type="button">Start check-in</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== PROGRAMS ===================== -->
+      <section class="view" id="view-programs" aria-label="Programs" hidden>
+        <div class="eyebrow">Current program · from Coach Liam</div>
+        <h1>Push Pull Legs</h1>
+        <p class="muted" style="margin:6px 0 0">PPL2x · 6 days a week · 2 sets per exercise · no deloads</p>
+        <div class="section">
+          <div class="card">
+            <div class="section-head"><h2>Weak points</h2><span class="muted small">Set by Coach Liam</span></div>
+            <div class="tags" style="margin-top:8px"><span class="chip">Chest</span><span class="chip">Biceps</span><span class="chip">Calves</span></div>
+            <p class="muted small" style="margin:8px 0 0">Weak points are trained first and get extra exercises. Every set is 4–10 reps at RIR 0–1. Hit 10 reps on your first working set and the weight goes up 10%.</p>
+          </div>
+        </div>
+        <div class="section">
+          <div class="section-head"><h2>This week</h2><button class="link" type="button">Swap days</button></div>
+          <div class="card list">
+            <div class="split-row today"><span class="d">MON</span><div><div class="w">Push</div><small>Chest, shoulders, triceps</small></div><span class="chip">Today</span></div>
+            <div class="split-row"><span class="d">TUE</span><div><div class="w">Pull</div><small>Biceps, lats, traps and rear delts</small></div><span class="muted">8 sets</span></div>
+            <div class="split-row"><span class="d">WED</span><div><div class="w">Legs</div><small>Calves, quads, hamstrings, adductors</small></div><span class="muted">10 sets</span></div>
+            <div class="split-row"><span class="d">THU</span><div><div class="w">Push</div><small>Chest, shoulders, triceps</small></div><span class="muted">8 sets</span></div>
+            <div class="split-row"><span class="d">FRI</span><div><div class="w">Pull</div><small>Biceps, lats, traps and rear delts</small></div><span class="muted">8 sets</span></div>
+            <div class="split-row"><span class="d">SAT</span><div><div class="w">Legs</div><small>Calves, quads, hamstrings, adductors</small></div><span class="muted">10 sets</span></div>
+            <div class="split-row"><span class="d">SUN</span><div><div class="w muted">Rest</div><small>Missed a day? It's done next and rest moves.</small></div><span></span></div>
+          </div>
+        </div>
+        <div class="section">
+          <div class="section-head"><h2>Self-guided programs</h2><span class="muted small">For users without a coach</span></div>
+          <div class="lib">
+            <div class="card"><h3>Full Body 3×</h3><small>3 days · FB3x</small><div class="tags"><span>1 set per exercise</span></div></div>
+            <div class="card"><h3>Upper / Lower 2×</h3><small>4 days · UL2x</small><div class="tags"><span>2 sets per exercise</span></div></div>
+            <div class="card"><h3>PPL + Upper / Lower</h3><small>5 days · PPL/UL</small><div class="tags"><span>2 sets per exercise</span></div></div>
+            <div class="card"><h3>Find a coach</h3><small>Browse coaches on Overload</small><div class="tags"><span>Coaching</span></div></div>
+            <button class="card build" type="button"><h3>Build your own</h3><small>Pick days, exercises and set targets</small></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== COACH: CLIENTS ===================== -->
+      <section class="view" id="view-coach" aria-label="Coach clients" hidden>
+        <div class="top">
+          <div><div class="eyebrow">Coach view · Monday</div><h1>Your clients</h1></div>
+          <div class="avatar" aria-hidden="true">LC</div>
+        </div>
+        <div class="coach-band">
+          <div><span class="num">12</span><small>active clients</small></div>
+          <div><span class="num">3</span><small>need attention</small></div>
+          <div><span class="num">4</span><small>check-ins to review</small></div>
+        </div>
+        <div class="section">
+          <div class="card toggle-row">
+            <div class="ai-mark" aria-hidden="true">AI</div>
+            <div><b>AI suggestions</b><div class="muted small">Suggested changes for each client from their logs and check-ins. Nothing changes without your OK.</div></div>
+            <button class="switch" type="button" role="switch" aria-checked="true" aria-label="AI suggestions" data-ai-toggle></button>
+          </div>
+        </div>
+        <div class="section">
+          <div class="section-head"><h2>Upcoming calls</h2><button class="link" data-go="schedule" type="button">+ Schedule</button></div>
+          <div class="card list">
+            <div class="row"><div><b>Jordan M. · Thu 6:00 PM</b><small style="display:block">Monthly progress review · 30 min</small></div><button class="link" type="button">Open link</button></div>
+            <div class="row"><div><b>Marcus T. · Fri 7:30 AM</b><small style="display:block">Check-in follow-up · 15 min</small></div><button class="link" type="button">Open link</button></div>
+          </div>
+        </div>
+        <div class="section">
+          <div class="section-head"><h2>Needs attention</h2></div>
+          <div class="card list" id="clients-alert"></div>
+        </div>
+        <div class="section">
+          <div class="section-head"><h2>On track</h2><button class="link" type="button">See all 12</button></div>
+          <div class="card list" id="clients-ok"></div>
+        </div>
+        <div class="section">
+          <button class="btn" data-go="earnings" type="button">+ Invite a client</button>
+        </div>
+      </section>
+
+      <!-- ===================== COACH: CLIENT DETAIL ===================== -->
+      <section class="view" id="view-client" aria-label="Client detail" hidden>
+        <button class="back" data-go="coach" type="button">‹ Clients</button>
+        <div class="top" style="margin-top:8px">
+          <div><div class="eyebrow">PPL2x · week 3 · lean bulk</div><h1>Jordan M.</h1></div>
+          <div class="avatar" aria-hidden="true">JM</div>
+        </div>
+        <div class="stats">
+          <div class="stat"><small>Workouts</small><span class="num">5/6</span><small>last 7 days</small></div>
+          <div class="stat"><small>Macros hit</small><span class="num">92%</span><small>7-day avg</small></div>
+          <div class="stat"><small>Weight</small><span class="num">188.1</span><small class="delta">+0.5 lb/wk</small></div>
+        </div>
+        <div class="section">
+          <div class="card">
+            <div class="section-head"><h3>Last 7 days</h3><span class="muted small">Training</span></div>
+            <div class="adh">
+              <span class="y">TUE</span><span class="y">WED</span><span class="r">THU</span><span class="y">FRI</span><span class="n">SAT</span><span class="y">SUN</span><span class="f">MON</span>
+            </div>
+            <p class="muted small" style="margin:10px 0 0">Missed Legs on Saturday. Logged a note: "work shift ran late".</p>
+          </div>
+        </div>
+        <div class="section ai-on-only">
+          <div class="section-head"><h2>AI suggestions</h2><span class="muted small">Only you see these</span></div>
+          <div class="card list" id="ai-sugg">
+            <div class="sugg"><b>+10% on incline chest press (180 → 200 lb)</b><small>Jordan hit 10 reps on the first working set.</small><div class="acts"><button class="link" type="button" data-sugg="apply">Apply</button><button class="link" type="button" data-sugg="dismiss" style="color:var(--muted)">Dismiss</button></div></div>
+            <div class="sugg"><b>Swap chest press machine for chest fly machine</b><small>Sunday's check-in mentions shoulder pain on the flat press.</small><div class="acts"><button class="link" type="button" data-sugg="apply">Apply</button><button class="link" type="button" data-sugg="dismiss" style="color:var(--muted)">Dismiss</button></div></div>
+            <div class="sugg"><b>Do Saturday's Legs on Sunday</b><small>Missed Saturday after a late work shift. Sunday's rest day moves to Monday.</small><div class="acts"><button class="link" type="button" data-sugg="apply">Apply</button><button class="link" type="button" data-sugg="dismiss" style="color:var(--muted)">Dismiss</button></div></div>
+          </div>
+        </div>
+        <div class="section ai-off-only">
+          <div class="card toggle-row">
+            <div class="ai-mark" aria-hidden="true">AI</div>
+            <div><b>AI suggestions are off</b><div class="muted small">Turn them on to get suggested changes for Jordan.</div></div>
+            <button class="switch" type="button" role="switch" aria-checked="false" aria-label="AI suggestions" data-ai-toggle></button>
+          </div>
+        </div>
+        <div class="section">
+          <div class="card chart">
+            <div class="eyebrow">Bodyweight · since Sep 1</div>
+            <div id="client-chart"></div>
+          </div>
+        </div>
+        <div class="section">
+          <div class="section-head"><h2>Check-in · Sun Nov 22</h2><span class="chip good">Reviewed</span></div>
+          <div class="card" style="display:flex;flex-direction:column;gap:10px">
+            <div class="photo-row"><div class="photo">FRONT</div><div class="photo">SIDE</div><div class="photo">BACK</div></div>
+            <div class="checkin-q">
+              <div><span class="num">7.1 h</span><small>avg sleep</small></div>
+              <div><span class="num">4/5</span><small>energy</small></div>
+              <div><span class="num">2/5</span><small>hunger</small></div>
+            </div>
+            <p style="margin:0" class="small">"Pumps are great. Left shoulder a bit cranky on flat bench, swapped to incline."</p>
+          </div>
+        </div>
+        <div class="section">
+          <div class="btn-row">
+            <button class="btn" data-go="thread" type="button">Message</button>
+            <button class="btn ghost" type="button">Adjust macros</button>
+          </div>
+          <div class="btn-row"><button class="btn ghost" type="button">Edit program</button><button class="btn ghost" data-go="schedule" type="button">Schedule call</button></div>
+        </div>
+      </section>
+
+      <!-- ===================== COACH: CHECK-INS ===================== -->
+      <section class="view" id="view-checkins" aria-label="Check-ins" hidden>
+        <div class="eyebrow">Coach view</div>
+        <h1>Check-ins</h1>
+        <div class="section">
+          <button class="card toggle-row" data-go="form" type="button" style="width:100%;text-align:left">
+            <span class="ai-mark" aria-hidden="true" style="font-size:18px">✎</span>
+            <span><b>Your check-in form</b><small class="muted" style="display:block;font-size:12px">9 questions, including progress photos. Sent every Sunday.</small></span>
+            <span class="link">Edit</span>
+          </button>
+        </div>
+        <div class="section">
+          <div class="section-head"><h2>To review</h2><span class="muted small">4 waiting</span></div>
+          <div class="card list">
+            <div class="row"><div><b>Marcus T.</b><small style="display:block">Sun · −1.2 lb · energy 2/5 · "Felt flat all week"</small></div><span class="chip warn">Review</span></div>
+            <div class="row"><div><b>Priya S.</b><small style="display:block">Sun · +0.4 lb · energy 3/5 · 3 photos</small></div><span class="chip">Review</span></div>
+            <div class="row"><div><b>Sam K.</b><small style="display:block">Sun · +0.6 lb · energy 4/5 · 3 photos</small></div><span class="chip">Review</span></div>
+            <div class="row"><div><b>Elena R.</b><small style="display:block">Sat · −0.8 lb · energy 3/5 · "Travel this week"</small></div><span class="chip">Review</span></div>
+          </div>
+        </div>
+        <div class="section">
+          <div class="section-head"><h2>Reviewed this week</h2></div>
+          <div class="card list">
+            <div class="row"><div><b>Jordan M.</b><small style="display:block">Carbs +20 g on training days</small></div><span class="chip good">Done</span></div>
+            <div class="row"><div><b>Aaliyah B.</b><small style="display:block">No changes, keep going</small></div><span class="chip good">Done</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== COACH: PLANS ===================== -->
+      <section class="view" id="view-plans" aria-label="Plans" hidden>
+        <div class="eyebrow">Coach view</div>
+        <h1>Templates</h1>
+        <p class="muted" style="margin:6px 0 0">Build once, assign to clients, then tweak per person.</p>
+        <div class="section">
+          <div class="section-head"><h2>Training programs</h2><button class="link" type="button">+ New</button></div>
+          <div class="card list">
+            <div class="row"><div><b>Push Pull Legs · PPL2x</b><small style="display:block">6 days · 2 sets per exercise</small></div><span class="muted small">7 clients</span></div>
+            <div class="row"><div><b>Upper / Lower · UL2x</b><small style="display:block">4 days · 2 sets per exercise</small></div><span class="muted small">4 clients</span></div>
+            <div class="row"><div><b>PPL + Upper / Lower</b><small style="display:block">5 days · 2 sets per exercise</small></div><span class="muted small">1 client</span></div>
+          </div>
+        </div>
+        <div class="section">
+          <div class="section-head"><h2>Meal plans</h2><button class="link" type="button">+ New</button></div>
+          <div class="card list">
+            <div class="row"><div><b>Lean bulk · 2,950 kcal</b><small style="display:block">5 meals · training and rest days</small></div><span class="muted small">5 clients</span></div>
+            <div class="row"><div><b>Cut · 2,100 kcal</b><small style="display:block">4 meals · high protein</small></div><span class="muted small">3 clients</span></div>
+            <div class="row"><div><b>Macros only</b><small style="display:block">Client logs their own food</small></div><span class="muted small">4 clients</span></div>
+          </div>
+        </div>
+        <div class="section">
+          <div class="section-head"><h2>Exercise library</h2><span class="muted small">Demos included</span></div>
+          <div class="card list" id="library-list"></div>
+        </div>
+      </section>
+
+      <!-- ===================== WELCOME ===================== -->
+      <section class="view" id="view-welcome" aria-label="Welcome" hidden>
+        <div class="welcome-hero">
+          <div class="eyebrow" style="color:inherit;opacity:.75">Welcome to</div>
+          <h1>Overload</h1>
+          <p>Training, food and progress in one place. How will you use it?</p>
+        </div>
+        <div class="section">
+          <button class="card role-card" data-go="coach" type="button">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.7 2.6 3 5.2"/></svg></span>
+            <span><b>I coach clients</b><small>Manage clients, programs, meal plans, messages and calls. First 3 clients free.</small></span><span class="chev">›</span>
+          </button>
+          <button class="card role-card" data-go="today" type="button">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span>
+            <span><b>I have a coach</b><small>Join free with your coach's invite code. They build and adjust your plan.</small></span><span class="chev">›</span>
+          </button>
+          <button class="card role-card" data-go="u-today" type="button">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg></span>
+            <span><b>I train on my own</b><small>Let AI build and adjust your program, or build your own for free.</small></span><span class="chev">›</span>
+          </button>
+        </div>
+        <p class="muted small" style="margin:16px 0 0;text-align:center">You can switch later in Settings. <span class="guess">GUESS</span></p>
+      </section>
+
+      <!-- ===================== USER: PROGRAMS ===================== -->
+      <section class="view" id="view-uprograms" aria-label="Your program" hidden>
+        <div class="eyebrow">Your program</div>
+        <h1>Programs</h1>
+        <div class="section" style="margin-top:14px">
+          <div class="seg wide" role="group" aria-label="Program mode" id="prog-mode">
+            <button type="button" aria-pressed="true" data-mode="ai">AI coach</button>
+            <button type="button" aria-pressed="false" data-mode="build">Build my own · Free</button>
+          </div>
+        </div>
+
+        <div id="prog-ai">
+          <div class="section">
+            <div class="card hero">
+              <div class="eyebrow">Overload AI · $9.99 / month</div>
+              <h2>Upper / Lower 2×<br>UL2x</h2>
+              <div class="small" style="opacity:.85">Built for you on Nov 2 · week 4 · 4 days a week · no deloads</div>
+            </div>
+          </div>
+          <div class="section">
+            <div class="section-head"><h2>Built from your answers</h2><button class="link" type="button">Edit</button></div>
+            <div class="card inputs">
+              <div><span>Goal</span><br><b>Bulk</b></div>
+              <div><span>Training days</span><br><b>4 per week</b></div>
+              <div><span>Session length</span><br><b>75 minutes</b></div>
+              <div><span>Equipment</span><br><b>Full gym</b></div>
+              <div><span>Experience</span><br><b>3 years</b></div>
+              <div><span>Weak points</span><br><b>Shoulders, chest, calves</b></div>
+            </div>
+          </div>
+          <div class="section">
+            <div class="section-head"><h2>Changes this week</h2><span class="muted small">From logs and check-in</span></div>
+            <div class="card list">
+              <div class="change"><span class="chip good">+10%</span><b>Incline chest press · 180 → 200 lb</b><small>You hit 10 reps on your first working set.</small></div>
+              <div class="change"><span class="chip warn">−10%</span><b>Lying leg curl · 100 → 90 lb</b><small>A working set dropped below 4 reps.</small></div>
+              <div class="change"><span class="chip pr">Hold</span><b>Leg extension</b><small>8 reps on the first set. Same weight, beat the reps.</small></div>
+              <div class="change"><span class="chip">Swapped</span><b>Hack squat → leg press</b><small>Sunday check-in: knee pain on hack squat.</small></div>
+              <div class="change"><span class="chip">+150 kcal</span><b>Daily calories</b><small>Your 2-week trend is +0.2 lb a week against a 0.5 lb target.</small></div>
+              <div class="change"><span class="chip">Moved</span><b>Lower to Wednesday</b><small>You missed Tuesday. Lower is next, and the rest day moves.</small></div>
+            </div>
+          </div>
+          <div class="section">
+            <div class="section-head"><h2>Ask for a change</h2></div>
+            <div class="ai-chat" id="ai-chat"></div>
+            <div class="suggest" id="ai-suggest">
+              <button type="button" data-ask="0">My knee hurts on squats</button>
+              <button type="button" data-ask="1">Only 45 minutes on Thursday</button>
+              <button type="button" data-ask="2">Train at home with dumbbells</button>
+            </div>
+            <p class="muted small" style="margin:0">You approve each change before it's applied. <span class="guess">GUESS</span></p>
+          </div>
+        </div>
+
+        <div id="prog-build" hidden>
+          <div class="section">
+            <div class="card">
+              <div class="section-head"><h2>My Upper / Lower</h2><span class="chip good">Free</span></div>
+              <p class="muted small" style="margin:4px 0 0">Pick your days, exercises and targets. Logging and progress tracking are free.</p>
+            </div>
+          </div>
+          <div class="section">
+            <div class="card day-card" id="builder-day">
+              <div class="section-head"><h3>Day 1 · Upper</h3><button class="link" type="button">Rename</button></div>
+              <div class="b-ex"><button class="demo-btn" data-demo="1" type="button">Incline chest press machine</button><span class="stepper"><button type="button" aria-label="Fewer sets">−</button><output>2 × 4–10</output><button type="button" aria-label="More sets">+</button></span></div>
+              <div class="b-ex"><span style="font-weight:600">Seated row</span><span class="stepper"><button type="button" aria-label="Fewer sets">−</button><output>2 × 4–10</output><button type="button" aria-label="More sets">+</button></span></div>
+              <div class="b-ex"><button class="demo-btn" data-demo="2" type="button">Shoulder press machine</button><span class="stepper"><button type="button" aria-label="Fewer sets">−</button><output>2 × 4–10</output><button type="button" aria-label="More sets">+</button></span></div>
+              <div class="b-ex"><button class="demo-btn" data-demo="3" type="button">Tricep extension</button><span class="stepper"><button type="button" aria-label="Fewer sets">−</button><output>2 × 4–10</output><button type="button" aria-label="More sets">+</button></span></div>
+              <button class="dashed" type="button" style="margin-top:8px">+ Add exercise</button>
+            </div>
+            <div class="card collapsed"><div><h3>Day 2 · Lower</h3><div class="muted small">5 exercises · 10 sets</div></div><span class="chev muted">›</span></div>
+            <div class="card collapsed"><div><h3>Day 3 · Upper</h3><div class="muted small">5 exercises · 10 sets</div></div><span class="chev muted">›</span></div>
+            <button class="dashed" type="button">+ Add day</button>
+          </div>
+          <div class="section">
+            <div class="card" style="display:flex;flex-direction:column;gap:10px">
+              <div><b>Want it to adjust itself?</b><p class="muted small" style="margin:2px 0 0">Overload AI adds weight and sets, and swaps exercises, based on what you log.</p></div>
+              <button class="btn" data-go="u-account" type="button">Try AI free for 7 days</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== USER: MEMBERSHIP ===================== -->
+      <section class="view" id="view-uaccount" aria-label="Membership" hidden>
+        <button class="back" data-go="u-today" type="button">‹ Today</button>
+        <div class="eyebrow" style="margin-top:8px">Account</div>
+        <h1>Membership</h1>
+        <div class="section">
+          <div class="card plan-opt">
+            <div class="section-head"><h2>Free</h2><span class="num" style="font-size:22px;font-weight:600">$0</span></div>
+            <ul>
+              <li>Build and edit your own programs</li>
+              <li>Workout logging and rest timer</li>
+              <li>Macro tracking and exercise demos</li>
+              <li>Progress charts and PRs</li>
+            </ul>
+          </div>
+          <div class="card plan-opt current">
+            <div class="section-head"><h2>Overload AI</h2><span class="chip">Your plan</span></div>
+            <div class="price" style="font-size:34px">$9.99 <small>/ month</small></div>
+            <ul>
+              <li>Everything in Free</li>
+              <li>A program built for your goal, schedule and equipment</li>
+              <li>A weekly AI check-in, plus weight, sets, exercises and calories adjusted every week</li>
+              <li>Ask for changes any time</li>
+              <li>An AI meal plan if you'd rather not count macros</li>
+            </ul>
+            <div class="muted small">Renews Dec 2 · Visa •••• 1881 <span class="guess">GUESS</span></div>
+          </div>
+        </div>
+        <div class="section">
+          <div class="card" style="display:flex;flex-direction:column;gap:10px">
+            <div><b>Want a real coach?</b><p class="muted small" style="margin:2px 0 0">Browse coaches on Overload. Coaching fees are arranged with the coach, and joining their portal is free. Your logs and history come with you.</p></div>
+            <button class="btn ghost" type="button">Find a coach</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== USER: AI CHECK-IN ===================== -->
+      <section class="view" id="view-ucheckin" aria-label="Weekly AI check-in" hidden>
+        <button class="back" data-go="u-progress" type="button">‹ Progress</button>
+        <div class="eyebrow" style="margin-top:8px">Weekly check-in · Sun, Nov 29</div>
+        <h1>How was your week?</h1>
+        <p class="muted" style="margin:6px 0 0">Overload AI reads this alongside your logs, then adjusts next week.</p>
+        <div class="section">
+          <div class="card" id="checkin-form">
+            <div class="q"><span class="lbl">Bodyweight</span><div class="row" style="padding:0;border:0"><span class="muted small">7-day average from your weigh-ins</span><span class="num">188.1 lb</span></div></div>
+            <div class="q"><span class="lbl">Average sleep</span><div class="pick"><button type="button">5 h</button><button type="button" aria-pressed="true">6 h</button><button type="button">7 h</button><button type="button">8 h+</button></div></div>
+            <div class="q"><span class="lbl">Energy</span><div class="pick"><button type="button">1</button><button type="button" aria-pressed="true">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button></div></div>
+            <div class="q"><span class="lbl">Hunger</span><div class="pick"><button type="button">1</button><button type="button">2</button><button type="button" aria-pressed="true">3</button><button type="button">4</button><button type="button">5</button></div></div>
+            <div class="q"><span class="lbl">How did training feel?</span><div class="pick"><button type="button">Too easy</button><button type="button">About right</button><button type="button" aria-pressed="true">Too hard</button></div></div>
+            <div class="q"><span class="lbl">Any pain?</span><div class="pick"><button type="button" aria-pressed="true">None</button><button type="button">Mild</button><button type="button">Something hurts</button></div></div>
+            <div class="q"><label for="checkin-notes">Anything else?</label><textarea class="field-in" id="checkin-notes">Work was busy, legs felt heavy on Sunday.</textarea></div>
+            <div class="q"><span class="lbl">Progress photos <span class="muted small" style="font-weight:500">optional, private</span></span><div class="photo-row"><div class="photo">+ FRONT</div><div class="photo">+ SIDE</div><div class="photo">+ BACK</div></div></div>
+          </div>
+          <button class="btn" type="button" id="checkin-submit">Send check-in</button>
+        </div>
+        <div class="section" id="checkin-result" hidden>
+          <div class="card coach-note">
+            <div class="ai-mark" aria-hidden="true">AI</div>
+            <div><b>Here's what changes next week</b>
+              <div class="list" style="margin-top:6px">
+                <div class="change"><span class="chip">Swapped</span><b>Hack squat → leg press</b><small>You reported knee pain on hack squat.</small></div>
+                <div class="change"><span class="chip">+150 kcal</span><b>Daily calories</b><small>Weight is rising slower than your 0.5 lb a week target.</small></div>
+                <div class="change"><span class="chip good">Same</span><b>Upper days</b><small>Your pressing is still going up, so nothing changes.</small></div>
+              </div>
+              <div class="btn-row" style="margin-top:8px"><button class="btn" type="button" data-approve-all>Approve all</button><button class="btn ghost" data-go="u-programs" type="button">Review</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== CLIENT: CHECK-IN ===================== -->
+      <section class="view" id="view-checkin" aria-label="Weekly check-in" hidden>
+        <button class="back" data-go="progress" type="button">‹ Progress</button>
+        <div class="eyebrow" style="margin-top:8px">Weekly check-in · Sun, Nov 29</div>
+        <h1>Check-in for Coach Liam</h1>
+        <p class="muted" style="margin:6px 0 0">Your coach set these questions. Photos are only visible to you and your coach.</p>
+        <div class="section">
+          <div class="card">
+            <div class="q"><span class="lbl">Bodyweight</span><div class="row" style="padding:0;border:0"><span class="muted small">7-day average from your weigh-ins</span><span class="num">188.1 lb</span></div></div>
+            <div class="q"><span class="lbl">Average sleep</span><div class="pick"><button type="button">5 h</button><button type="button">6 h</button><button type="button" aria-pressed="true">7 h</button><button type="button">8 h+</button></div></div>
+            <div class="q"><span class="lbl">Energy</span><div class="pick"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button" aria-pressed="true">4</button><button type="button">5</button></div></div>
+            <div class="q"><span class="lbl">Hunger</span><div class="pick"><button type="button">1</button><button type="button" aria-pressed="true">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button></div></div>
+            <div class="q"><span class="lbl">Digestion</span><div class="pick"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button" aria-pressed="true">4</button><button type="button">5</button></div></div>
+            <div class="two"><div class="q" style="border:0"><label for="ci-cardio">Cardio this week (min)</label><input class="field-in" id="ci-cardio" inputmode="numeric" value="90"></div><div class="q" style="border:0"><label for="ci-steps">Average daily steps</label><input class="field-in" id="ci-steps" inputmode="numeric" value="9,400"></div></div>
+            <div class="q"><label for="ci-notes">Anything else?</label><textarea class="field-in" id="ci-notes">Pumps are great. Left shoulder a bit cranky on flat bench, swapped to incline.</textarea></div>
+          </div>
+        </div>
+        <div class="section">
+          <div class="section-head"><h2>Progress photos</h2><span class="muted small">Required</span></div>
+          <div class="pose-grid">
+            <button class="pose filled" type="button" data-pose><span class="plus">+</span>Front relaxed</button>
+            <button class="pose filled" type="button" data-pose><span class="plus">+</span>Side relaxed</button>
+            <button class="pose" type="button" data-pose><span class="plus">+</span>Back relaxed</button>
+          </div>
+          <p class="muted small" style="margin:0">Same spot, same light, morning before food. A ghost outline of last week's photo helps you line up. <span class="guess">GUESS</span></p>
+        </div>
+        <div class="section">
+          <button class="btn" type="button" id="client-checkin-send">Send to Coach Liam</button>
+          <p class="muted small" id="client-checkin-note" style="margin:0;text-align:center" role="status"></p>
+        </div>
+      </section>
+
+      <!-- ===================== COACH: CHECK-IN FORM ===================== -->
+      <section class="view" id="view-form" aria-label="Edit check-in form" hidden>
+        <button class="back" data-go="checkins" type="button">‹ Check-ins</button>
+        <div class="eyebrow" style="margin-top:8px">Coach view</div>
+        <h1>Check-in form</h1>
+        <p class="muted" style="margin:6px 0 0">Clients get this every Sunday. Changes apply from the next check-in.</p>
+        <div class="section">
+          <div class="card list"><div class="row"><div><b>Sent to</b><small style="display:block">All 12 clients</small></div><button class="link" type="button">Change</button></div><div class="row"><div><b>Due</b><small style="display:block">Sundays by 8:00 PM, reminder at noon</small></div><button class="link" type="button">Change</button></div></div>
+          <p class="muted small" style="margin:0">You can also give one client their own form, for example extra questions during contest prep.</p>
+        </div>
+        <div class="section">
+          <div class="section-head"><h2>Questions</h2><span class="muted small">Drag to reorder</span></div>
+          <div class="card list" id="form-qs">
+            <div class="fq"><span class="grip">⋮⋮</span><div><b>Bodyweight</b><small>Filled in from weigh-ins</small></div><span class="type">Number</span></div>
+            <div class="fq"><span class="grip">⋮⋮</span><div><b>Average sleep</b><small>5 h · 6 h · 7 h · 8 h+</small></div><span class="type">Choice</span></div>
+            <div class="fq"><span class="grip">⋮⋮</span><div><b>Energy</b><small>1 to 5</small></div><span class="type">Scale</span></div>
+            <div class="fq"><span class="grip">⋮⋮</span><div><b>Hunger</b><small>1 to 5</small></div><span class="type">Scale</span></div>
+            <div class="fq"><span class="grip">⋮⋮</span><div><b>Digestion</b><small>1 to 5</small></div><span class="type">Scale</span></div>
+            <div class="fq"><span class="grip">⋮⋮</span><div><b>Cardio this week</b><small>Minutes</small></div><span class="type">Number</span></div>
+            <div class="fq"><span class="grip">⋮⋮</span><div><b>Average daily steps</b><small>Number</small></div><span class="type">Number</span></div>
+            <div class="fq"><span class="grip">⋮⋮</span><div><b>Anything else?</b><small>Free text</small></div><span class="type">Text</span></div>
+            <div class="fq"><span class="grip">⋮⋮</span><div><b>Progress photos</b><small>Front, side, back · required</small></div><span class="type">Photos</span></div>
+          </div>
+          <div class="pick" id="add-q" aria-label="Add a question">
+            <button type="button" data-type="Scale">+ Scale</button><button type="button" data-type="Number">+ Number</button><button type="button" data-type="Choice">+ Choice</button><button type="button" data-type="Text">+ Text</button><button type="button" data-type="Photos">+ Photos</button><button type="button" data-type="Video">+ Video</button>
+          </div>
+        </div>
+        <div class="section"><button class="btn" type="button" id="form-save">Save form</button><p class="muted small" id="form-note" style="margin:0;text-align:center" role="status"></p></div>
+      </section>
+
+      <!-- ===================== COACH: SCHEDULE CALL ===================== -->
+      <section class="view" id="view-schedule" aria-label="Schedule a call" hidden>
+        <button class="back" data-go="client" type="button">‹ Jordan M.</button>
+        <div class="eyebrow" style="margin-top:8px">Coach view</div>
+        <h1>Schedule a call</h1>
+        <div class="section">
+          <form class="card" id="call-form" style="display:flex;flex-direction:column;gap:12px">
+            <div class="q" style="padding:0;border:0"><span class="lbl">With</span><div class="row" style="padding:0;border:0"><b>Jordan M.</b><button class="link" type="button">Change</button></div></div>
+            <div class="two">
+              <div class="q" style="padding:0;border:0"><label for="call-date">Date</label><input class="field-in" type="date" id="call-date" value="2026-12-03"></div>
+              <div class="q" style="padding:0;border:0"><label for="call-time">Time</label><input class="field-in" type="time" id="call-time" value="18:00"></div>
+            </div>
+            <div class="q" style="padding:0;border:0"><span class="lbl">Length</span><div class="pick"><button type="button">15 min</button><button type="button" aria-pressed="true">30 min</button><button type="button">45 min</button><button type="button">60 min</button></div></div>
+            <div class="q" style="padding:0;border:0"><label for="call-link">Video call link</label><input class="field-in" id="call-link" inputmode="url" value="https://zoom.us/j/8812345678" placeholder="Paste a Zoom, Google Meet or Teams link"><span class="muted small">The call happens in that app. Overload sends the invite and reminders.</span></div>
+            <div class="q" style="padding:0;border:0"><label for="call-topic">Topic</label><input class="field-in" id="call-topic" value="Monthly progress review"></div>
+            <div class="q" style="padding:0;border:0"><span class="lbl">Repeat</span><div class="pick"><button type="button" aria-pressed="true">Once</button><button type="button">Every 2 weeks</button><button type="button">Monthly</button></div></div>
+            <button class="btn" type="submit">Send invite to Jordan</button>
+            <p class="muted small" id="call-note" style="margin:0;text-align:center" role="status"></p>
+          </form>
+        </div>
+        <div class="section">
+          <div class="section-head"><h2>Upcoming calls</h2></div>
+          <div class="card list">
+            <div class="row"><div><b>Jordan M.</b><small style="display:block">Thu, Nov 26 · 6:00 PM · 30 min</small></div><span class="chip good">Accepted</span></div>
+            <div class="row"><div><b>Marcus T.</b><small style="display:block">Fri, Nov 27 · 7:30 AM · 15 min</small></div><span class="chip">Sent</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== ATHLETE: CHAT ===================== -->
+      <section class="view chatview" id="view-chat" aria-label="Messages with your coach" hidden>
+        <div class="chat-head">
+          <button class="back" data-go="today" type="button" aria-label="Back">‹</button>
+          <span class="avatar" aria-hidden="true">LC</span>
+          <div><b>Coach Liam</b><small>Usually replies within a few hours</small></div>
+        </div>
+        <div class="msgs" id="msgs-athlete"></div>
+        <form class="composer" data-chat="a">
+          <button class="icon-btn" type="button" aria-label="Attach a photo or form-check video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          <input id="compose-athlete" placeholder="Message Coach Liam" aria-label="Message" autocomplete="off">
+          <button class="send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </form>
+      </section>
+
+      <!-- ===================== ATHLETE: ACCOUNT ===================== -->
+      <section class="view" id="view-account" aria-label="Your coach" hidden>
+        <button class="back" data-go="today" type="button">‹ Today</button>
+        <div class="eyebrow" style="margin-top:8px">Account</div>
+        <h1>Your coach</h1>
+        <div class="section">
+          <div class="card hero">
+            <div class="eyebrow">Connected since Sep 1</div>
+            <h2>Coach Liam C.</h2>
+            <div class="includes"><span>Training program</span><span>Meal plan</span><span>Weekly check-ins</span><span>Messaging</span></div>
+            <div class="small" style="opacity:.85">Overload is free for you. Your coach covers your access.</div>
+          </div>
+        </div>
+        <div class="section">
+          <div class="section-head"><h2>What your coach can see</h2></div>
+          <div class="card list">
+            <div class="row"><div><b>Workouts and PRs</b><small style="display:block">Every set you log</small></div><span class="chip good">Shared</span></div>
+            <div class="row"><div><b>Food and bodyweight</b><small style="display:block">Meals, macros and weigh-ins</small></div><span class="chip good">Shared</span></div>
+            <div class="row"><div><b>Check-in photos</b><small style="display:block">Only the ones you send</small></div><span class="chip good">Shared</span></div>
+          </div>
+        </div>
+        <div class="section">
+          <p class="muted small" style="margin:0">Coaching fees are arranged between you and your coach outside the app.</p>
+          <button class="link" type="button" style="align-self:center;color:var(--warn)">Leave coach</button>
+          <p class="muted small" style="margin:0;text-align:center">Your logs and history stay with you, and you can keep training as a User.</p>
+        </div>
+      </section>
+
+      <!-- ===================== COACH: INBOX ===================== -->
+      <section class="view" id="view-inbox" aria-label="Inbox" hidden>
+        <div class="top">
+          <div><div class="eyebrow">Coach view</div><h1>Inbox</h1></div>
+          <button class="icon-btn" type="button" aria-label="New message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+        </div>
+        <div class="section">
+          <div class="card list" id="inbox-list"></div>
+        </div>
+        <div class="section">
+          <div class="card" style="display:flex;flex-direction:column;gap:10px">
+            <div><b>Message all clients</b><p class="muted small" style="margin:2px 0 0">Send one update to everyone, like a holiday schedule or a new program drop. Replies come back as private chats.</p></div>
+            <button class="btn ghost" type="button">Write a broadcast</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== COACH: THREAD ===================== -->
+      <section class="view chatview" id="view-thread" aria-label="Chat with Jordan" hidden>
+        <div class="chat-head">
+          <button class="back" data-go="inbox" type="button" aria-label="Back to inbox">‹</button>
+          <span class="avatar" aria-hidden="true" style="background:var(--accent-soft);color:var(--accent)">JM</span>
+          <div style="flex:1;min-width:0"><b>Jordan M.</b><small>PPL week 3 · connected since Sep 1</small></div>
+          <button class="link" data-go="client" type="button">Profile</button>
+        </div>
+        <div class="msgs" id="msgs-coach"></div>
+        <form class="composer" data-chat="c">
+          <button class="icon-btn" type="button" aria-label="Attach a file, video or program change"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          <input id="compose-coach" placeholder="Message Jordan" aria-label="Message" autocomplete="off">
+          <button class="send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </form>
+      </section>
+
+      <!-- ===================== COACH: BILLING ===================== -->
+      <section class="view" id="view-earnings" aria-label="Billing and invites" hidden>
+        <div class="eyebrow">Coach view · December bill</div>
+        <h1>Clients &amp; billing</h1>
+        <div class="coach-band">
+          <div><span class="num money">12</span><small>active clients</small></div>
+          <div><span class="num money">$5</span><small>per client / month</small></div>
+          <div><span class="num money">$45</span><small>due Dec 1</small></div>
+        </div>
+        <p class="muted small" style="margin:8px 0 0">Your first 3 clients are free, so you pay for 9 of 12. You're only billed once a client accepts. Pending invites and archived clients are free. <span class="guess">GUESS</span></p>
+        <div class="section">
+          <div class="section-head"><h2>Invite clients</h2></div>
+          <div class="card" style="display:flex;flex-direction:column;gap:10px">
+            <div class="row" style="padding:0;border:0"><div><span class="muted small">Your invite code</span><div class="num" style="font-size:28px;font-weight:700;letter-spacing:.06em;text-align:left">LIAM-7Q4K</div></div><button class="btn ghost" type="button" style="width:auto;padding:10px 14px">Copy</button></div>
+            <div class="btn-row">
+              <button class="btn" type="button">Invite by email</button>
+              <button class="btn ghost" type="button">Share link</button>
+            </div>
+          </div>
+        </div>
+        <div class="section">
+          <div class="section-head"><h2>Pending invites</h2><span class="muted small">Not billed</span></div>
+          <div class="card list">
+            <div class="row"><div><b>Chris P.</b><small style="display:block">Invited Nov 24 by email</small></div><button class="link" type="button">Resend</button></div>
+            <div class="row"><div><b>Nadia F.</b><small style="display:block">Invited Nov 20 by link</small></div><button class="link" type="button">Resend</button></div>
+          </div>
+        </div>
+        <div class="section">
+          <div class="section-head"><h2>Archived</h2><span class="muted small">Not billed</span></div>
+          <div class="card list">
+            <div class="row"><div><b>Tyler W.</b><small style="display:block">Archived Oct 30 · history kept</small></div><button class="link" type="button">Restore</button></div>
+          </div>
+          <p class="muted small" style="margin:0">Archive a client when you stop coaching them. Billing stops the next month.</p>
+        </div>
+        <div class="section">
+          <div class="section-head"><h2>Payment</h2></div>
+          <div class="card list">
+            <div class="row"><div><b>Visa •••• 7310</b><small style="display:block">Charged on the 1st of each month</small></div><button class="link" type="button">Update</button></div>
+            <div class="row"><div><b>Nov 1</b><small style="display:block">11 clients, 3 free · 8 × $5</small></div><span class="num">$40.00</span></div>
+            <div class="row"><div><b>Oct 1</b><small style="display:block">9 clients, 3 free · 6 × $5</small></div><span class="num">$30.00</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab bars -->
+      <nav class="tabbar" id="tabs-athlete" aria-label="App sections">
+        <button class="tab" data-go="today" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Today</button>
+        <button class="tab" data-go="log" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>Log</button>
+        <button class="tab" data-go="food" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8a2 2 0 0 0 2 2v8M11 3v8a2 2 0 0 1-2 2M17 21V3c-2 1-3 4-3 8h3"/></svg>Food</button>
+        <button class="tab" data-go="progress" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M5 16l5-5 4 3 6-7"/></svg>Progress</button>
+        <button class="tab" data-go="programs" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Programs</button>
+      </nav>
+      <nav class="tabbar" id="tabs-user" aria-label="App sections" hidden>
+        <button class="tab" data-go="u-today" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Today</button>
+        <button class="tab" data-go="u-log" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>Log</button>
+        <button class="tab" data-go="u-food" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8a2 2 0 0 0 2 2v8M11 3v8a2 2 0 0 1-2 2M17 21V3c-2 1-3 4-3 8h3"/></svg>Food</button>
+        <button class="tab" data-go="u-progress" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M5 16l5-5 4 3 6-7"/></svg>Progress</button>
+        <button class="tab" data-go="u-programs" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Programs</button>
+      </nav>
+      <nav class="tabbar" id="tabs-coach" aria-label="Coach sections" hidden>
+        <button class="tab" data-go="coach" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.7 2.6 3 5.2"/></svg>Clients</button>
+        <button class="tab" data-go="inbox" type="button" style="position:relative"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Inbox</button>
+        <button class="tab" data-go="checkins" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 12l3 3 5-6"/></svg>Check-ins</button>
+        <button class="tab" data-go="plans" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Plans</button>
+        <button class="tab" data-go="earnings" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg>Billing</button>
+      </nav>
+
+      <!-- Exercise demo sheet -->
+      <div class="scrim" id="scrim" hidden></div>
+      <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="demo-title" hidden>
+        <div class="grabber"></div>
+        <div class="section-head" style="margin-bottom:12px"><h2 id="demo-title">Exercise</h2><button class="link" id="sheet-close" type="button">Done</button></div>
+        <div class="video">
+          <svg class="fig" viewBox="0 0 320 200" aria-hidden="true">
+            <rect x="60" y="140" width="200" height="10" rx="5" fill="currentColor" opacity="0.25"/>
+            <rect x="90" y="150" width="8" height="34" fill="currentColor" opacity="0.25"/>
+            <rect x="222" y="150" width="8" height="34" fill="currentColor" opacity="0.25"/>
+            <circle cx="82" cy="128" r="13" fill="currentColor" opacity="0.85"/>
+            <rect x="96" y="122" width="120" height="16" rx="8" fill="currentColor" opacity="0.85"/>
+            <g class="arm">
+              <rect x="154" y="86" width="12" height="34" rx="6" fill="currentColor" opacity="0.85"/>
+              <rect x="128" y="78" width="64" height="8" rx="4" fill="currentColor"/>
+              <rect x="122" y="70" width="10" height="24" rx="3" fill="currentColor"/>
+              <rect x="188" y="70" width="10" height="24" rx="3" fill="currentColor"/>
+            </g>
+          </svg>
+          <span class="tag">DEMO VIDEO PLACEHOLDER</span>
+          <span class="play"><i></i><span id="demo-len">0:38 · coach-recorded</span></span>
+        </div>
+        <div class="section" style="margin-top:16px">
+          <h3>Muscles worked</h3>
+          <div class="muscles" id="demo-muscles"></div>
+        </div>
+        <div class="section">
+          <h3>Coaching cues</h3>
+          <ol class="cues" id="demo-cues"></ol>
+        </div>
+        <div class="section">
+          <div class="card list" style="padding-block:2px" id="demo-history"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes">
+    <div>
+      <div class="eyebrow">Clickable mockup · v10</div>
+      <h1>Overload</h1>
+    </div>
+    <p>A bodybuilding app for coaches, their clients, and people training on their own. Use the tabs on the phone, or jump to a screen below. Tap any exercise name for its demo.</p>
+    <div>
+      <h2 style="margin-bottom:8px">Start</h2>
+      <div class="jump" data-jump>
+        <button type="button" data-go="welcome">Pick your role<span class="new">NEW</span></button>
+      </div>
+    </div>
+    <div>
+      <h2 style="margin-bottom:8px">User <span class="muted small" style="font-family:var(--font-body);font-weight:500">trains on their own</span> <span class="new">NEW</span></h2>
+      <div class="jump" data-jump>
+        <button type="button" data-go="u-today">Today</button>
+        <button type="button" data-go="u-programs">AI coach / Build my own</button>
+        <button type="button" data-go="u-checkin">AI check-in</button>
+        <button type="button" data-go="u-food">Food</button>
+        <button type="button" data-go="u-account">Membership</button>
+      </div>
+    </div>
+    <div>
+      <h2 style="margin-bottom:8px">Client <span class="muted small" style="font-family:var(--font-body);font-weight:500">has a coach</span></h2>
+      <div class="jump" data-jump>
+        <button type="button" data-go="today">Today</button>
+        <button type="button" data-go="log">Log workout</button>
+        <button type="button" data-go="food">Food</button>
+        <button type="button" data-go="progress">Progress</button>
+        <button type="button" data-go="programs">Programs</button>
+        <button type="button" data-go="checkin">Check-in</button>
+        <button type="button" data-go="chat">Messages</button>
+        <button type="button" data-go="account">Your coach</button>
+      </div>
+    </div>
+    <div>
+      <h2 style="margin-bottom:8px">Coach</h2>
+      <div class="jump" data-jump>
+        <button type="button" data-go="coach">Clients</button>
+        <button type="button" data-go="client">Client detail</button>
+        <button type="button" data-go="inbox">Inbox</button>
+        <button type="button" data-go="thread">Chat</button>
+        <button type="button" data-go="schedule">Schedule call</button>
+        <button type="button" data-go="checkins">Check-ins</button>
+        <button type="button" data-go="form">Edit check-in form<span class="new">NEW</span></button>
+        <button type="button" data-go="plans">Plans</button>
+        <button type="button" data-go="earnings">Billing &amp; invites</button>
+      </div>
+    </div>
+    <div>
+      <h2>What changed in v10</h2>
+      <ul>
+        <li>Training follows Liam's coaching playbook: 4–10 reps at RIR 0–1, 2 sets per exercise on PPL2x, no deloads.</li>
+        <li>Weak points (chest, biceps, calves) are trained first and get double the sets.</li>
+        <li>Hit 10 reps on the first working set and the weight goes up 10%, rounded to 5 lb.</li>
+        <li>Default rest: 60 s after the warm-up set, 2:00 between working sets.</li>
+        <li>Macros follow the playbook (bulk: 1 g protein per lb, 20% fat), with an optional carb cycling switch on Food.</li>
+        <li>AI changes now show the playbook rules: +10%, −10%, hold, pain swaps and missed-session moves.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Guesses I made</h2>
+      <ul>
+        <li>Coaches are billed on the 1st, <span>only for clients who accepted. Archiving a client stops billing.</span></li>
+        <li>One app for all three roles, <span>picked at sign-up and switchable later.</span></li>
+        <li>A client who leaves their coach becomes a User <span>and keeps their history.</span></li>
+        <li>The AI coach has a 7-day free trial, <span>and users approve each AI change.</span></li>
+        <li>Coaches set their client's food mode and macros, <span>and clients send a weekly check-in.</span></li>
+        <li>Pounds. Training rules follow Liam's coaching playbook: 4–10 reps at RIR 0–1, no deloads.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Questions for you</h2>
+      <ul>
+        <li>Want a short spec of everything decided so far, to hand to a developer?</li>
+      </ul>
+    </div>
+    <p style="font-size:12px">All people and numbers are made-up sample data.</p>
+  </aside>
+</div>
+
+<script>
+(function () {
+  const athleteViews = ["today", "log", "food", "progress", "programs", "chat", "account", "checkin"];
+  const coachViews = ["coach", "client", "inbox", "thread", "checkins", "plans", "earnings", "schedule", "form"];
+  const userMap = { "u-today": "today", "u-log": "log", "u-food": "food", "u-progress": "progress", "u-programs": "uprograms", "u-account": "uaccount", "u-checkin": "ucheckin" };
+  const all = athleteViews.concat(coachViews, ["uprograms", "uaccount", "ucheckin", "welcome"]);
+  const tabsA = document.getElementById("tabs-athlete"), tabsC = document.getElementById("tabs-coach"), tabsU = document.getElementById("tabs-user");
+
+  function show(name) {
+    let view = name, role = "client";
+    if (userMap[name]) { view = userMap[name]; role = "user"; }
+    else if (coachViews.includes(name)) role = "coach";
+    else if (!athleteViews.includes(name)) name = view = "welcome";
+    if (view === "welcome") role = document.body.dataset.role || "client";
+    document.body.dataset.role = role;
+    all.forEach(v => { document.getElementById("view-" + v).hidden = v !== view; });
+    const bare = view === "welcome" || view === "chat" || view === "thread";
+    tabsA.hidden = bare || role !== "client"; tabsC.hidden = bare || role !== "coach"; tabsU.hidden = bare || role !== "user";
+    const tabName = { checkin: "progress", form: "checkins", client: "coach", schedule: "coach", thread: "inbox", account: "today", "u-account": "u-today", "u-checkin": "u-progress" }[name] || name;
+    document.querySelectorAll(".tabbar [data-go]").forEach(b => b.dataset.go === tabName ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+    document.querySelectorAll("[data-jump] [data-go]").forEach(b => b.dataset.go === name ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+    closeDemo();
+    document.getElementById("view-" + view).scrollTop = 0;
+    const m = document.querySelector("#view-" + view + " .msgs");
+    if (m) m.scrollTop = m.scrollHeight;
+  }
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-go]");
+    if (!b) return;
+    let name = b.dataset.go;
+    if (document.body.dataset.role === "user" && !b.closest("[data-jump]") && !b.closest("#view-welcome") && ["today", "log", "food", "progress", "programs", "account"].includes(name)) name = "u-" + name;
+    if (location.hash !== "#" + name) location.hash = name; else show(name);
+  });
+  window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+
+  /* ---------- Exercises & demos ---------- */
+  const play = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor"/></svg>';
+  const EX = [
+    { name: "Machine chest fly", target: "2 × 4–10", last: "150 lb × 9, 8", len: "0:31", muscles: ["Chest"],
+      cues: ["Seat so handles line up with mid-chest.", "Soft bend in the elbows, keep it fixed.", "Squeeze for a one-second pause at the front."],
+      hist: [["Best set", "150 × 10"], ["Last 4 weeks", "+15 lb"]] },
+    { name: "Incline chest press machine", target: "2 × 4–10", last: "180 lb × 10, 8", len: "0:38", muscles: ["Upper chest", "Front delts", "Triceps"],
+      cues: ["Seat so the handles start at upper-chest height.", "Shoulder blades pinched and down.", "Press up and slightly in. Stop just short of lockout.", "Take 2–3 seconds on the way down."],
+      hist: [["Best set", "180 × 10"], ["Next jump", "+10% → 200 lb"], ["Last 4 weeks", "+20 lb"]] },
+    { name: "Shoulder press machine", target: "2 × 4–10", last: "130 lb × 8, 7", len: "0:42", muscles: ["Front delts", "Side delts", "Triceps"],
+      cues: ["Back flat on the pad, feet planted.", "Lower until the handles reach ear level.", "Press up without shrugging."],
+      hist: [["Best set", "130 × 8"], ["Last 4 weeks", "+10 lb"]] },
+    { name: "Tricep extension", target: "2 × 4–10", last: "70 lb × 9, 8", len: "0:35", muscles: ["Triceps (long head)"],
+      cues: ["Face away from the stack, staggered stance.", "Elbows point forward and stay put.", "Reach the deepest stretch you can, then extend fully."],
+      hist: [["Best set", "70 × 9"], ["Last 4 weeks", "+5 lb"]] }
+  ];
+  document.getElementById("plan-list").innerHTML = EX.map((x, i) =>
+    `<div class="ex-row"><span class="idx">${i + 1}</span><div style="min-width:0"><button class="demo-btn" data-demo="${i}" type="button">${x.name}${play}</button><div class="sub">Last: ${x.last}</div></div><span class="target">${x.target}</span></div>`).join("");
+  document.getElementById("library-list").innerHTML = EX.slice(0, 4).map((x, i) =>
+    `<div class="row"><button class="demo-btn" data-demo="${i}" type="button">${x.name}${play}</button><span class="muted small">${x.len}</span></div>`).join("");
+
+  const sheet = document.getElementById("sheet"), scrim = document.getElementById("scrim");
+  function openDemo(i) {
+    const x = EX[i];
+    document.getElementById("demo-title").textContent = x.name;
+    document.getElementById("demo-len").textContent = x.len + " · coach-recorded";
+    document.getElementById("demo-muscles").innerHTML = x.muscles.map(m => `<span class="chip">${m}</span>`).join("");
+    document.getElementById("demo-cues").innerHTML = x.cues.map(c => `<li>${c}</li>`).join("");
+    document.getElementById("demo-history").innerHTML = x.hist.map(([k, v]) => `<div class="row"><span class="muted">${k}</span><span class="num">${v}</span></div>`).join("");
+    sheet.hidden = false; scrim.hidden = false; sheet.scrollTop = 0;
+    document.getElementById("sheet-close").focus();
+  }
+  function closeDemo() { sheet.hidden = true; scrim.hidden = true; }
+  document.addEventListener("click", e => { const d = e.target.closest("[data-demo]"); if (d) openDemo(+d.dataset.demo); });
+  scrim.addEventListener("click", closeDemo);
+  document.getElementById("sheet-close").addEventListener("click", closeDemo);
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeDemo(); });
+
+  /* ---------- Workout log ---------- */
+  const check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
+  const workout = [
+    { ex: 0, target: "2 × 4–10 · RIR 0–1", rest: 120, sets: [
+      { w: true, prev: "90 × 10", kg: 90, r: 10, rir: "", done: true },
+      { prev: "150 × 9", kg: 150, r: 10, rir: 0, done: true, pr: true },
+      { prev: "150 × 8", kg: 150, r: 9, rir: 0, done: true }] },
+    { ex: 1, target: "2 × 4–10 · RIR 0–1 · +10% today", rest: 120, sets: [
+      { w: true, prev: "110 × 10", kg: 110, r: "", rir: "", done: false },
+      { prev: "180 × 10", kg: 200, r: "", rir: "", done: false },
+      { prev: "180 × 8", kg: 200, r: "", rir: "", done: false }] },
+    { ex: 2, n: 2 }, { ex: 3, n: 2 }
+  ];
+  const host = document.getElementById("log-exercises");
+  host.innerHTML = workout.map((w, i) => {
+    const x = EX[w.ex];
+    const title = `<button class="demo-btn" data-demo="${w.ex}" type="button">${x.name}${play}</button>`;
+    if (!w.sets) return `<div class="card collapsed"><div>${title}<div class="muted small">${x.target}</div></div><div class="dots">${"<span></span>".repeat(w.n)}</div></div>`;
+    let n = 0;
+    const rows = w.sets.map((s, j) => {
+      const label = s.w ? '<span class="setno warm">W</span>' : `<span class="setno">${++n}</span>`;
+      const id = `e${i}s${j}`;
+      return `<tr class="${s.done ? "done" : ""}"><td>${label}</td><td class="prev">${s.prev}</td>
+        <td><input id="${id}w" inputmode="decimal" aria-label="Weight, set ${j + 1}" value="${s.kg}"></td>
+        <td><input id="${id}r" inputmode="numeric" aria-label="Reps, set ${j + 1}" value="${s.r}" placeholder="–"></td>
+        <td><input id="${id}i" inputmode="numeric" aria-label="RIR, set ${j + 1}" value="${s.rir}" placeholder="–"></td>
+        <td><button class="check" type="button" aria-label="Mark set done" aria-pressed="${s.done}" data-rest="${s.w ? 60 : w.rest}">${check}</button></td></tr>`;
+    }).join("");
+    const chip = w.sets.some(s => s.pr) ? '<span class="chip pr">Rep PR</span>' : `<span class="chip">${w.sets.filter(s => s.done && !s.w).length}/${w.sets.filter(s => !s.w).length}</span>`;
+    return `<div class="card exercise"><div class="exercise-head"><div>${title}<div class="sub">${w.target} · rest ${Math.floor(w.rest / 60)}:${String(w.rest % 60).padStart(2, "0")}</div></div>${chip}</div>
+      <table class="sets"><thead><tr><th>Set</th><th>Last time</th><th>lb</th><th>Reps</th><th>RIR</th><th><span class="sr">Done</span></th></tr></thead><tbody>${rows}</tbody></table>
+      <button class="add-set" type="button">+ Add set</button></div>`;
+  }).join("");
+
+  host.addEventListener("click", e => {
+    const c = e.target.closest(".check");
+    if (c) {
+      const tr = c.closest("tr"), on = !tr.classList.contains("done");
+      tr.classList.toggle("done", on); c.setAttribute("aria-pressed", on);
+      if (on) { const reps = tr.querySelector('input[id$="r"]'); const prev = tr.querySelector(".prev").textContent.split("× ")[1]; if (!reps.value && prev) reps.value = prev; startRest(+c.dataset.rest); }
+      return;
+    }
+    const add = e.target.closest(".add-set");
+    if (add) {
+      const tbody = add.previousElementSibling.querySelector("tbody");
+      const row = tbody.lastElementChild.cloneNode(true);
+      row.classList.remove("done");
+      const no = row.querySelector(".setno"); no.textContent = +no.textContent + 1;
+      row.querySelector(".prev").textContent = "–";
+      row.querySelectorAll("input").forEach((inp, k) => { inp.id = inp.id + "x" + tbody.children.length; if (k > 0) inp.value = ""; });
+      row.querySelector(".check").setAttribute("aria-pressed", "false");
+      tbody.appendChild(row);
+    }
+  });
+
+  const fmt = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+  let elapsed = 24 * 60 + 18, rest = 107;
+  const restBox = document.getElementById("rest"), restEl = document.getElementById("rest-time"), elEl = document.getElementById("elapsed");
+  function startRest(s) { rest = s; restBox.hidden = false; restEl.textContent = fmt(rest); }
+  document.getElementById("rest-add").onclick = () => { rest += 30; restEl.textContent = fmt(rest); };
+  document.getElementById("rest-skip").onclick = () => { rest = 0; restBox.hidden = true; };
+  setInterval(() => {
+    elapsed++; elEl.textContent = fmt(elapsed);
+    if (rest > 0) { rest--; restEl.textContent = fmt(rest); if (rest === 0) restBox.hidden = true; }
+  }, 1000);
+  document.getElementById("finish").onclick = () => {
+    document.getElementById("finish-note").textContent = `Saved ${host.querySelectorAll("tr.done").length} sets. In the real app this shows a summary and new PRs.`;
+  };
+
+  /* ---------- Food ---------- */
+  const modeSeg = document.getElementById("food-mode");
+  modeSeg.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    modeSeg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    document.getElementById("food-plan").hidden = b.dataset.mode !== "plan";
+    document.getElementById("food-macros").hidden = b.dataset.mode !== "macros";
+  });
+  const meals = [
+    ["Meal 1", "7:00 AM", ["Oats 100 g", "Whey isolate 1 scoop", "Blueberries 100 g"], [640, 40, 100, 9], true],
+    ["Meal 2", "10:30 AM", ["Chicken breast 200 g", "Jasmine rice 250 g cooked", "Broccoli 150 g"], [700, 50, 105, 8], true],
+    ["Pre-workout", "2:30 PM", ["Rice cakes 4", "Honey 15 g", "Greek yogurt 200 g"], [470, 22, 85, 4], false],
+    ["Post-workout", "6:00 PM", ["Lean beef 5% 200 g", "Potatoes 400 g", "Mixed salad, olive oil 10 g"], [700, 45, 80, 22], false],
+    ["Meal 5", "9:00 PM", ["Eggs 3 + whites 150 g", "Sourdough 2 slices", "Avocado ½"], [440, 31, 32, 23], false]
+  ];
+  const carbT = document.getElementById("carb-toggle");
+  carbT.addEventListener("click", () => {
+    const on = carbT.getAttribute("aria-checked") !== "true";
+    carbT.setAttribute("aria-checked", on);
+    document.getElementById("carb-note").textContent = on
+      ? "On · training days 414 g carbs, rest day 330 g (18% lower). Same weekly total; protein and fat don't change."
+      : "Off · same macros every day. Goal: bulk, protein 1 g per lb, fat 20% of calories.";
+  });
+  const mealHost = document.getElementById("meals");
+  mealHost.innerHTML = meals.map(([n, t, items, [k, p, c, f], done], i) =>
+    `<div class="card meal ${done ? "done" : ""}"><button class="check" type="button" aria-label="Mark ${n} eaten" aria-pressed="${done}">${check}</button>
+      <div style="min-width:0"><div class="meal-head"><b>${n} · ${t}</b><span class="num">${k} kcal</span></div>
+      <ul>${items.map(x => `<li>${x}</li>`).join("")}</ul>
+      <div class="section-head"><span class="macros-line muted">${p} P · ${c} C · ${f} F</span><button class="link" type="button">Swap</button></div></div></div>`).join("");
+  mealHost.addEventListener("click", e => {
+    const c = e.target.closest(".check"); if (!c) return;
+    const m = c.closest(".meal"); const on = !m.classList.contains("done");
+    m.classList.toggle("done", on); c.setAttribute("aria-pressed", on);
+    document.getElementById("meal-count").textContent = `${mealHost.querySelectorAll(".meal.done").length} of 5 eaten`;
+  });
+
+  /* ---------- Volume ---------- */
+  const volume = [["Chest", 8, 8], ["Biceps", 8, 8], ["Calves", 6, 8], ["Shoulders", 8, 8], ["Lats", 4, 4], ["Triceps", 4, 4], ["Quads", 4, 4], ["Hams/Glutes", 4, 4], ["Adductors", 2, 4]];
+  document.getElementById("volume").innerHTML = volume.map(([m, d, t]) =>
+    `<div class="vol-row"><span>${m}</span><div class="bar" aria-label="${d} of ${t} sets"><span style="width:${d / t * 100}%"></span></div><span class="num">${d}<span class="muted">/${t}</span></span></div>`).join("");
+
+  /* ---------- Coach clients ---------- */
+  const client = (ini, name, sub, chips, go) =>
+    `<button class="client" type="button" ${go ? 'data-go="client"' : ""}><span class="avatar">${ini}</span><span style="min-width:0"><b>${name}</b><small>${sub}</small></span><span class="right">${chips}</span></button>`;
+  document.getElementById("clients-alert").innerHTML = [
+    client("PS", "Priya S.", "Missed 2 of last 4 workouts", '<span class="chip warn">Training</span>'),
+    client("ER", "Elena R.", "Macros hit 71% this week", '<span class="chip warn">Nutrition</span>'),
+    client("MT", "Marcus T.", "Check-in: energy 2/5, weight down", '<span class="chip warn">Check-in</span>')
+  ].join("");
+  document.getElementById("clients-ok").innerHTML = [
+    client("JM", "Jordan M.", "PPL wk 3 · 5/6 workouts · 92% macros", '<span class="chip good">On track</span>', true),
+    client("SK", "Sam K.", "Upper/Lower wk 6 · 4/4 workouts", '<span class="chip good">On track</span>'),
+    client("AB", "Aaliyah B.", "Contest prep wk 9 · 14 weeks out", '<span class="chip good">On track</span>'),
+    client("DL", "Devon L.", "Joined Saturday · needs a program", '<span class="chip">New</span>')
+  ].join("");
+
+  /* ---------- Messaging ---------- */
+  const convo = [
+    ["s", "Sun 8:12 PM"],
+    ["c", "Great check-in. Bumped your carbs by 20 g on training days."],
+    ["c", "Push for one more rep on incline today."],
+    ["s", "Today 6:58 AM"],
+    ["a", "Will do. Shoulder is still a bit cranky on the flat chest press. OK to keep the incline press?"],
+    ["a", { icon: "▶", title: "Form check · Incline chest press", sub: "0:24 video" }],
+    ["s", "7:20 AM"],
+    ["c", "Yes, keep the incline press. Form looks solid. Slow the negative a touch."],
+    ["c", { icon: "✓", title: "Program updated", sub: "Both Push days: chest press machine swapped for chest fly machine" }]
+  ];
+  const esc = t => t.replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+  const msgsA = document.getElementById("msgs-athlete"), msgsC = document.getElementById("msgs-coach");
+  function renderChat(el, me) {
+    el.innerHTML = convo.map(([who, m]) => {
+      if (who === "s") return `<div class="stamp">${m}</div>`;
+      const body = typeof m === "string" ? esc(m) : `<span class="attach"><span class="thumb">${m.icon}</span><span><b>${m.title}</b><br><small>${m.sub}</small></span></span>`;
+      return `<div class="bubble ${who === me ? "me" : "them"}">${body}</div>`;
+    }).join("");
+    el.scrollTop = el.scrollHeight;
+  }
+  renderChat(msgsA, "a"); renderChat(msgsC, "c");
+  document.querySelectorAll(".composer").forEach(f => f.addEventListener("submit", e => {
+    e.preventDefault();
+    const inp = f.querySelector("input"), t = inp.value.trim();
+    if (!t) return;
+    convo.push([f.dataset.chat, t]); inp.value = "";
+    renderChat(msgsA, "a"); renderChat(msgsC, "c");
+  }));
+  document.getElementById("inbox-list").innerHTML = [
+    ["JM", "Jordan M.", "You: Program updated. Both Push days…", "7:20 AM", 0, true],
+    ["MT", "Marcus T.", "Felt flat all week. Should I drop volume?", "6:41 AM", 2],
+    ["DL", "Devon L.", "Just joined with your code! When does my program start?", "Sat", 1],
+    ["PS", "Priya S.", "Sorry, missed Saturday. Work ran late.", "Sat", 1],
+    ["SK", "Sam K.", "You: Great week, keep it rolling.", "Fri", 0]
+  ].map(([ini, name, msg, time, n, go]) =>
+    `<button class="client" type="button" ${go ? 'data-go="thread"' : ""}><span class="avatar">${ini}</span><span style="min-width:0"><b>${name}</b><small>${msg}</small></span><span class="right"><small>${time}</small>${n ? `<span class="count">${n}</span>` : ""}</span></button>`).join("");
+
+  /* ---------- Charts ---------- */
+  function lineChart(el, data, opts) {
+    const W = 320, H = 150, L = 34, R = 10, T = 12, B = 24;
+    const x = i => L + i * (W - L - R) / (data.length - 1);
+    const y = v => T + (opts.max - v) * (H - T - B) / (opts.max - opts.min);
+    let g = "";
+    opts.ticks.forEach(t => {
+      g += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)" stroke-width="1"/>`;
+      g += `<text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="10" fill="var(--muted)" font-family="Inter, sans-serif">${t}</text>`;
+    });
+    opts.labels.forEach(([i, txt]) => {
+      g += `<text x="${x(i)}" y="${H - 6}" text-anchor="${i === 0 ? "start" : i === data.length - 1 ? "end" : "middle"}" font-size="10" fill="var(--muted)" font-family="Inter, sans-serif">${txt}</text>`;
+    });
+    const pts = data.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`);
+    const last = data.length - 1;
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${opts.label}">${g}
+      <path d="M${x(0)},${y(opts.min)} L${pts.join(" L")} L${x(last)},${y(opts.min)} Z" fill="var(--accent)" fill-opacity="0.14"/>
+      <polyline points="${pts.join(" ")}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="${x(last)}" cy="${y(data[last])}" r="5" fill="var(--card)" stroke="var(--accent)" stroke-width="2.5"/></svg>`;
+  }
+  const weekLabels = [[0, "Sep 1"], [4, "Sep 29"], [8, "Oct 27"], [12, "Nov 23"]];
+  const bw = [182.4, 182.9, 183.1, 183.8, 184.2, 184.0, 184.9, 185.6, 186.1, 186.4, 187.0, 187.6, 188.1];
+  const bwOpts = { min: 180, max: 190, ticks: [180, 185, 190], labels: weekLabels, label: "Bodyweight rising from 182.4 to 188.1 lb since Sep 1" };
+  lineChart(document.getElementById("bw-chart"), bw, bwOpts);
+  lineChart(document.getElementById("client-chart"), bw, bwOpts);
+
+  const lifts = {
+    bench: { d: [245, 246, 248, 247, 250, 252, 251, 254, 256, 255, 258, 260, 262], min: 240, max: 270, ticks: [240, 255, 270] },
+    squat: { d: [315, 318, 320, 320, 324, 327, 330, 329, 333, 336, 338, 341, 345], min: 310, max: 350, ticks: [310, 330, 350] },
+    rdl:   { d: [275, 275, 280, 282, 285, 285, 290, 292, 295, 295, 300, 302, 305], min: 270, max: 310, ticks: [270, 290, 310] }
+  };
+  function drawLift(k) {
+    const l = lifts[k];
+    lineChart(document.getElementById("e1rm-chart"), l.d, { min: l.min, max: l.max, ticks: l.ticks, labels: weekLabels, label: `Estimated 1RM trend, now ${l.d[l.d.length - 1]} lb` });
+    document.getElementById("e1rm-val").firstChild.textContent = l.d[l.d.length - 1] + " ";
+  }
+  drawLift("bench");
+  document.querySelectorAll(".seg:not(#food-mode)").forEach(seg => seg.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    seg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    if (b.dataset.lift) drawLift(b.dataset.lift);
+  }));
+
+  /* ---------- User programs ---------- */
+  const progSeg = document.getElementById("prog-mode");
+  progSeg.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    progSeg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    document.getElementById("prog-ai").hidden = b.dataset.mode !== "ai";
+    document.getElementById("prog-build").hidden = b.dataset.mode !== "build";
+  });
+  document.getElementById("builder-day").addEventListener("click", e => {
+    const b = e.target.closest(".stepper button"); if (!b) return;
+    const out = b.parentElement.querySelector("output");
+    const [sets, reps] = out.textContent.split(" × ");
+    const n = Math.min(8, Math.max(1, +sets + (b.textContent === "+" ? 1 : -1)));
+    out.textContent = n + " × " + reps;
+  });
+  const answers = [
+    "Swapped hack squat for leg press on both Lower days, with the same sets and reps. Knee-friendly range of motion cues added.",
+    "Thursday's Upper now fits in 45 minutes: same exercises and sets, with rests cut to 90 seconds.",
+    "Rebuilt your week for dumbbells and a bench. 9 exercises changed and your set targets stay the same."
+  ];
+  const aiChat = document.getElementById("ai-chat");
+  document.getElementById("ai-suggest").addEventListener("click", e => {
+    const b = e.target.closest("[data-ask]"); if (!b) return;
+    aiChat.innerHTML += `<div class="bubble me">${b.textContent}</div><div class="bubble them">${answers[+b.dataset.ask]}<br><button class="link" type="button" data-approve style="margin-top:6px">Approve change</button></div>`;
+    b.remove();
+  });
+  aiChat.addEventListener("click", e => {
+    const b = e.target.closest("[data-approve]"); if (!b) return;
+    b.outerHTML = '<span class="chip good" style="display:inline-block;margin-top:6px">Applied</span>';
+  });
+
+  /* ---------- Check-in & calls ---------- */
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".pick button"); if (!b) return;
+    b.parentElement.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  });
+  document.getElementById("checkin-submit").addEventListener("click", e => {
+    e.target.textContent = "Check-in sent";
+    const r = document.getElementById("checkin-result"); r.hidden = false;
+    r.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-approve-all]"); if (!b) return;
+    b.outerHTML = '<span class="chip good" style="align-self:center;justify-self:start">Applied to next week</span>';
+  });
+  document.getElementById("call-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const d = new Date(document.getElementById("call-date").value + "T" + document.getElementById("call-time").value);
+    const when = isNaN(d) ? "the time you picked" : d.toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+    document.getElementById("call-note").textContent = `Invite sent. Jordan will see the call for ${when} on their Today screen, with your link.`;
+  });
+
+  /* ---------- Coach AI toggle ---------- */
+  document.body.dataset.ai = "on";
+  document.addEventListener("click", e => {
+    const t = e.target.closest("[data-ai-toggle]");
+    if (t) {
+      const on = document.body.dataset.ai !== "on";
+      document.body.dataset.ai = on ? "on" : "off";
+      document.querySelectorAll("[data-ai-toggle]").forEach(x => x.setAttribute("aria-checked", on));
+      return;
+    }
+    const sb = e.target.closest("[data-sugg]"); if (!sb) return;
+    const row = sb.closest(".sugg");
+    if (sb.dataset.sugg === "dismiss") row.remove();
+    else row.querySelector(".acts").innerHTML = '<span class="chip good" style="justify-self:start">Applied to Jordan\'s program</span>';
+  });
+
+  /* ---------- Custom check-in & posing ---------- */
+  document.addEventListener("click", e => {
+    const ph = e.target.closest("[data-pose]");
+    if (ph) {
+      ph.classList.toggle("filled");
+    }
+  });
+  document.getElementById("client-checkin-send").addEventListener("click", () => {
+    document.getElementById("client-checkin-note").textContent = "Sent. Coach Liam usually reviews check-ins by Monday evening.";
+  });
+  document.getElementById("add-q").addEventListener("click", e => {
+    const b = e.target.closest("[data-type]"); if (!b) return;
+    const row = document.createElement("div"); row.className = "fq";
+    const id = "newq" + document.querySelectorAll("#form-qs .fq").length;
+    row.innerHTML = `<span class="grip">⋮⋮</span><div><input id="${id}" aria-label="Question text" placeholder="Type your question"><small>New question</small></div><span class="type">${b.dataset.type}</span>`;
+    document.getElementById("form-qs").appendChild(row);
+    row.querySelector("input").focus();
+  });
+  document.getElementById("form-save").addEventListener("click", () => {
+    document.getElementById("form-note").textContent = `Saved. ${document.querySelectorAll("#form-qs .fq").length} questions go out to all clients on Sunday.`;
+  });
+
+  show(location.hash.slice(1) || "welcome");
+})();
+</script>
+
