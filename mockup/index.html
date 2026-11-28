@@ -307,6 +307,9 @@ body:not([data-role="user"]) .user-only { display: none !important; }
 .q label, .q .lbl { font-weight: 600; }
 .pick { display: flex; gap: 6px; flex-wrap: wrap; }
 .pick button { border: 1px solid var(--line); background: var(--screen); border-radius: 10px; padding: 7px 12px; font-weight: 600; font-size: 13px; }
+.pick.ten { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
+.pick.ten button { padding: 7px 0; }
+.scale-ends { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 2px; }
 .pick button[aria-pressed="true"] { background: var(--brand); color: var(--on-brand); border-color: var(--brand); }
 .field-in { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--screen); color: var(--ink); font: inherit; }
 textarea.field-in { min-height: 70px; resize: vertical; }
@@ -954,11 +957,12 @@ body:not([data-ai="off"]) .ai-off-only { display: none !important; }
         <div class="section">
           <div class="card" id="checkin-form">
             <div class="q"><span class="lbl">Bodyweight</span><div class="row" style="padding:0;border:0"><span class="muted small">7-day average from your weigh-ins</span><span class="num">188.1 lb</span></div></div>
-            <div class="q"><span class="lbl">Average sleep</span><div class="pick"><button type="button">5 h</button><button type="button" aria-pressed="true">6 h</button><button type="button">7 h</button><button type="button">8 h+</button></div></div>
-            <div class="q"><span class="lbl">Energy</span><div class="pick"><button type="button">1</button><button type="button" aria-pressed="true">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button></div></div>
-            <div class="q"><span class="lbl">Hunger</span><div class="pick"><button type="button">1</button><button type="button">2</button><button type="button" aria-pressed="true">3</button><button type="button">4</button><button type="button">5</button></div></div>
-            <div class="q"><span class="lbl">How did training feel?</span><div class="pick"><button type="button">Too easy</button><button type="button">About right</button><button type="button" aria-pressed="true">Too hard</button></div></div>
-            <div class="q"><span class="lbl">Any pain?</span><div class="pick"><button type="button" aria-pressed="true">None</button><button type="button">Mild</button><button type="button">Something hurts</button></div></div>
+            <div class="q"><span class="lbl">Sleep quality</span><div class="pick ten" role="group" aria-label="Sleep quality, 1 to 10"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button" aria-pressed="true">6</button><button type="button">7</button><button type="button">8</button><button type="button">9</button><button type="button">10</button></div><div class="scale-ends"><span>1 Poor</span><span>10 Great</span></div></div>
+            <div class="q"><span class="lbl">Energy</span><div class="pick ten" role="group" aria-label="Energy, 1 to 10"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button" aria-pressed="true">4</button><button type="button">5</button><button type="button">6</button><button type="button">7</button><button type="button">8</button><button type="button">9</button><button type="button">10</button></div><div class="scale-ends"><span>1 Drained</span><span>10 Great</span></div></div>
+            <div class="q"><span class="lbl">Strength</span><div class="pick ten" role="group" aria-label="Strength, 1 to 10"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">6</button><button type="button" aria-pressed="true">7</button><button type="button">8</button><button type="button">9</button><button type="button">10</button></div><div class="scale-ends"><span>1 Weaker</span><span>10 Strongest</span></div></div>
+            <div class="q"><span class="lbl">Hunger</span><div class="pick ten" role="group" aria-label="Hunger, 1 to 10"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button" aria-pressed="true">5</button><button type="button">6</button><button type="button">7</button><button type="button">8</button><button type="button">9</button><button type="button">10</button></div><div class="scale-ends"><span>1 None</span><span>10 Starving</span></div></div>
+            <div class="q"><span class="lbl">Any pain?</span><div class="pick" id="pain-pick"><button type="button">No</button><button type="button" aria-pressed="true">Yes</button></div>
+              <div id="pain-detail" style="margin-top:8px"><label for="pain-where" class="muted small">Where, and on which exercises?</label><textarea class="field-in" id="pain-where">Right knee, on hack squat. Fine on leg extension.</textarea></div></div>
             <div class="q"><label for="checkin-notes">Anything else?</label><textarea class="field-in" id="checkin-notes">Work was busy, legs felt heavy on Sunday.</textarea></div>
             <div class="q"><span class="lbl">Progress photos <span class="muted small" style="font-weight:500">optional, private</span></span><div class="photo-row"><div class="photo">+ FRONT</div><div class="photo">+ SIDE</div><div class="photo">+ BACK</div></div></div>
           </div>
@@ -969,7 +973,7 @@ body:not([data-ai="off"]) .ai-off-only { display: none !important; }
             <div class="ai-mark" aria-hidden="true">AI</div>
             <div><b>Here's what changes next week</b>
               <div class="list" style="margin-top:6px">
-                <div class="change"><span class="chip">Swapped</span><b>Hack squat → leg press</b><small>You reported knee pain on hack squat.</small></div>
+                <div class="change"><span class="chip">Swapped</span><b>Hack squat → leg press</b><small>You reported right knee pain on hack squat.</small></div>
                 <div class="change"><span class="chip">+150 kcal</span><b>Daily calories</b><small>Weight is rising slower than your 0.5 lb a week target.</small></div>
                 <div class="change"><span class="chip good">Same</span><b>Upper days</b><small>Your pressing is still going up, so nothing changes.</small></div>
               </div>
@@ -1309,6 +1313,7 @@ body:not([data-ai="off"]) .ai-off-only { display: none !important; }
         <li>Macros follow the playbook (bulk: 1 g protein per lb, 20% fat). Users without a coach get an optional carb cycling switch on Food; for clients, the coach decides.</li>
         <li>Coaches pick meal plan or macro tracking for each client on the client's page. The client only sees that one.</li>
         <li>The AI coach has a 1-month free trial.</li>
+        <li>AI check-in questions: sleep quality, energy, strength and hunger (1–10), pain (yes/no, then where and which exercises), anything else, and optional private progress photos.</li>
         <li>AI changes now show the playbook rules: +10%, −10%, hold, pain swaps and missed-session moves.</li>
       </ul>
     </div>
@@ -1660,6 +1665,7 @@ body:not([data-ai="off"]) .ai-off-only { display: none !important; }
   document.addEventListener("click", e => {
     const b = e.target.closest(".pick button"); if (!b) return;
     b.parentElement.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    if (b.parentElement.id === "pain-pick") document.getElementById("pain-detail").hidden = b.textContent !== "Yes";
   });
   document.getElementById("checkin-submit").addEventListener("click", e => {
     e.target.textContent = "Check-in sent";
